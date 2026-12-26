@@ -1,0 +1,11 @@
+"Regressor","chi2_df3","p"
+"price_sens",2.54,0.467
+"rep_imp",4.03,0.258
+"dur_imp",1.92,0.59
+"obs_belief",0.56,0.906
+"eco_belief",5.45,0.141
+"tech_skill",1.41,0.704
+"score_imp",1.64,0.65
+"age_class",2.43,0.487
+"female",0.96,0.811
+"Global (df = 27)",33.3,0.186

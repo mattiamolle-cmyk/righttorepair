@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this dataset or replication code, please cite the paper below."
+title: "The Economics of Repairability: Aftermarket Monopoly, Credence Attributes, and Consumer Willingness to Pay in Electronics Markets"
+type: software
+authors:
+  - family-names: "Molle"
+    given-names: "Mattia"
+    affiliation: "University of Turin (Master's student); University of Trento (graduate)"
+year: 2026
+license: MIT
+keywords:
+  - Right to Repair
+  - credence goods
+  - aftermarket monopoly
+  - willingness to pay
+  - information asymmetry
+  - e-waste

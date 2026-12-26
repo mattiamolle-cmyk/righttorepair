@@ -1,0 +1,18 @@
+Regressor,One_part_Weibull,Spike_single_index,Two_part_participation,Two_part_amount_gt0
+Repairability importance,0.217*** (0.071),0.141*** (0.051),0.422* (0.218),0.192*** (0.068)
+Obsolescence belief,0.102* (0.057),0.071* (0.039),0.269 (0.191),0.058 (0.053)
+Age class,-0.125*** (0.037),-0.078*** (0.028),-0.202 (0.130),-0.104*** (0.034)
+Price sensitivity,-0.084 (0.059),-0.076** (0.039),-0.473** (0.209),-0.044 (0.055)
+Durability importance,0.061 (0.067),0.054 (0.043),0.340 (0.221),0.011 (0.064)
+Ecological belief,0.021 (0.059),0.034 (0.038),0.231 (0.190),0.006 (0.055)
+Technical skill,0.044* (0.022),0.033** (0.015),0.143* (0.084),0.030 (0.020)
+Repair-score importance,0.088 (0.055),0.066* (0.037),0.190 (0.182),0.066 (0.051)
+Female (vs. male/other),0.144 (0.129),0.072 (0.088),-0.066 (0.463),0.143 (0.116)
+(Intercept),2.427*** (0.392),2.921*** (0.289),-1.834 (1.204),3.022*** (0.373)
+Scale sigma,0.674,0.534,—,0.527
+Participation intercept gamma0,—,-1.878* (1.013),—,—
+Participation slope lambda,—,3.598*** (1.112),—,—
+Log-likelihood,-236.96,-292.57,-92.13,-197.04
+Parameters / AIC / BIC,11 / 495.9 / 532.5,13 / 611.1 / 654.4,21 / 620.3 / 690.2,
+Mean WTP (EUR; average individual expectations),39.5,36.1,36.2,
+Mean WTP 95% bootstrap CI,34.5–45.4,31.4–41.4,—,

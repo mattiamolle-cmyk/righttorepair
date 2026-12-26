@@ -1,0 +1,11 @@
+Regressor,chi2_df3,p
+Price sensitivity,2.54,0.467
+Repairability importance,4.03,0.258
+Durability importance,1.92,0.59
+Obsolescence belief,0.56,0.906
+Ecological belief,5.45,0.141
+Technical skill,1.41,0.704
+Repair-score importance,1.64,0.65
+Age class,2.43,0.487
+Female (vs. male/other),0.96,0.811
+Global (df = 27),33.3,0.186
