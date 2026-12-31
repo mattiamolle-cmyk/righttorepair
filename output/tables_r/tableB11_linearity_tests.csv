@@ -1,0 +1,11 @@
+"Specification","LogLik","Parameters","LR_vs_linear","df","p_value"
+"Linear baseline (Table 3)",-292.567,13,NA,NA,NA
+"Categorical age bands (18-34, 35-54, 55+)",-291.898,14,NA,NA,NA
+"Full age-cohort dummies (6 bands)",-291.237,17,2.66,4,0.616
+"Categorical price sensitivity (4 dummies)",-291.791,16,1.551,3,0.671
+"Categorical repairability importance (4 dummies)",-292.181,16,0.771,3,0.856
+"Categorical durability importance (4 dummies)",-290.958,16,3.217,3,0.359
+"Categorical obsolescence belief (4 dummies)",-290.926,16,3.282,3,0.35
+"Categorical ecological belief (4 dummies)",-291.807,16,1.52,3,0.678
+"Categorical repair-score importance (4 dummies)",-291.651,16,1.832,3,0.608
+"All six 5-point Likert covariates categorical (joint)",-285.99,31,13.153,18,0.782

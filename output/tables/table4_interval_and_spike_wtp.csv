@@ -12,7 +12,9 @@ Female (vs. male/other),0.144 (0.129),0.072 (0.088),-0.066 (0.463),0.143 (0.116)
 Scale sigma,0.674,0.534,—,0.527
 Participation intercept gamma0,—,-1.878* (1.013),—,—
 Participation slope lambda,—,3.598*** (1.112),—,—
-Log-likelihood,-236.96,-292.57,-92.13,-197.04
+Log-likelihood,-236.958,-292.573,-92.130,-197.045
 Parameters / AIC / BIC,11 / 495.9 / 532.5,13 / 611.1 / 654.4,21 / 620.3 / 690.2,
-Mean WTP (EUR; average individual expectations),39.5,36.1,36.2,
-Mean WTP 95% bootstrap CI,34.5–45.4,31.4–41.4,—,
+"Mean WTP, rc75 (EUR; individual average)",39.45,36.13,36.22,
+"Mean WTP 95% bootstrap CI, rc75 (EUR)",34.47–45.41,31.38–41.43,—,
+"Mean WTP, gap100 (EUR; individual average)",46.16,42.66,42.81,
+"Mean WTP 95% bootstrap CI, gap100 (EUR)",38.60–56.20,35.60–51.25,—,

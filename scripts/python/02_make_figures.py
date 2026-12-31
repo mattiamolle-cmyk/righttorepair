@@ -83,7 +83,7 @@ def main():
     # Panel B: Stated WTP premium distribution
     table4 = pd.read_csv(rep.OUT_DIR / "table4_interval_and_spike_wtp.csv")
     mean_row = table4.loc[
-        table4["Regressor"] == "Mean WTP (EUR; average individual expectations)"
+        table4["Regressor"] == "Mean WTP, rc75 (EUR; individual average)"
     ].iloc[0]
     mean_one_part = float(mean_row["One_part_Weibull"])
     mean_spike = float(mean_row["Spike_single_index"])

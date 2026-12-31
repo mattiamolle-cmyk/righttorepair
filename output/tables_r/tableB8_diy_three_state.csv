@@ -1,5 +1,5 @@
 "Model","Outcome_vs_reference","Regressor","Coefficient","SE","p_value","N","LogLik"
-"Stage 1: attempted vs never","binary","(Intercept)",-5.46507341476064,1.42322190735164,0.000123069073405628,206,-88.4564647503694
+"Stage 1: attempted vs never","binary","const",-5.46507341476064,1.42322190735164,0.000123069073405628,206,-88.4564647503694
 "Stage 1: attempted vs never","binary","tech_skill",0.601952232958804,0.0948966901838877,2.24986341017457e-10,206,-88.4564647503694
 "Stage 1: attempted vs never","binary","it_sector",0.69905588138785,0.527225503768623,0.184868056481642,206,-88.4564647503694
 "Stage 1: attempted vs never","binary","age_class",-0.00675150717126796,0.132815553931097,0.959458029980628,206,-88.4564647503694
@@ -8,30 +8,39 @@
 "Stage 1: attempted vs never","binary","score_imp",0.49227107906832,0.213492164319928,0.0211215885619644,206,-88.4564647503694
 "Stage 1: attempted vs never","binary","price_sens",0.10142147195961,0.178194286366162,0.569245994631096,206,-88.4564647503694
 "Stage 1: attempted vs never","binary","female",-0.110684457025684,0.427896590911507,0.795889064440913,206,-88.4564647503694
-"Stage 2: succeeded vs unsuccessful, attempted only","binary","(Intercept)",-3.03765289495724,2.44589730493861,0.214259425051112,83,-35.1865004571425
-"Stage 2: succeeded vs unsuccessful, attempted only","binary","tech_skill",0.318145847188732,0.13839182522577,0.0215118988579104,83,-35.1865004571425
-"Stage 2: succeeded vs unsuccessful, attempted only","binary","it_sector",0.105130803189545,0.828516877678572,0.899027178180877,83,-35.1865004571425
-"Stage 2: succeeded vs unsuccessful, attempted only","binary","age_class",0.158429412583226,0.222984892297664,0.477397893395903,83,-35.1865004571425
-"Stage 2: succeeded vs unsuccessful, attempted only","binary","obs_belief",0.4351251344073,0.321694255375977,0.176181977348434,83,-35.1865004571425
-"Stage 2: succeeded vs unsuccessful, attempted only","binary","rep_underst",0.430591527322918,0.295883482242382,0.145593432245184,83,-35.1865004571425
-"Stage 2: succeeded vs unsuccessful, attempted only","binary","score_imp",-0.172753217298462,0.357190214459432,0.62863792003009,83,-35.1865004571425
-"Stage 2: succeeded vs unsuccessful, attempted only","binary","price_sens",0.151273701078733,0.276270010752022,0.58399581652963,83,-35.1865004571425
-"Stage 2: succeeded vs unsuccessful, attempted only","binary","female",-0.954545237946987,0.698021604365248,0.171468325851754,83,-35.1865004571425
-"Multinomial logit","Attempted unsuccessfully vs never","(Intercept)",-4.69430052507619,1.80049227695976,0.00912775744297356,206,-123.285823871765
-"Multinomial logit","Attempted unsuccessfully vs never","tech_skill",0.385382919110666,0.12894412401155,0.00280112923189032,206,-123.285823871765
-"Multinomial logit","Attempted unsuccessfully vs never","it_sector",0.438959313331821,0.738542990322696,0.552272350586979,206,-123.285823871765
-"Multinomial logit","Attempted unsuccessfully vs never","age_class",-0.127490802575936,0.182856244854337,0.485665906208847,206,-123.285823871765
-"Multinomial logit","Attempted unsuccessfully vs never","obs_belief",-0.116967805030218,0.245780180556576,0.634142673845801,206,-123.285823871765
-"Multinomial logit","Attempted unsuccessfully vs never","rep_underst",-0.19522807885965,0.251498798994119,0.437596374982829,206,-123.285823871765
-"Multinomial logit","Attempted unsuccessfully vs never","score_imp",0.603696605823813,0.293379736741677,0.039615954077608,206,-123.285823871765
-"Multinomial logit","Attempted unsuccessfully vs never","price_sens",0.031954413795546,0.233951100809954,0.891358148783941,206,-123.285823871765
-"Multinomial logit","Attempted unsuccessfully vs never","female",0.49361985834289,0.611640440275788,0.419641971220353,206,-123.285823871765
-"Multinomial logit","Attempted successfully vs never","(Intercept)",-7.40687598515905,1.77615056911778,3.04352828597838e-05,206,-123.285823871765
-"Multinomial logit","Attempted successfully vs never","tech_skill",0.717122172990604,0.112823354317755,2.06872913202549e-10,206,-123.285823871765
+"Stage 2 (MLE): succeeded vs unsuccessful, attempted only","binary","const",-3.03765289495724,2.44589730493861,0.214259425051112,83,-35.1865004571425
+"Stage 2 (MLE): succeeded vs unsuccessful, attempted only","binary","tech_skill",0.318145847188732,0.13839182522577,0.0215118988579104,83,-35.1865004571425
+"Stage 2 (MLE): succeeded vs unsuccessful, attempted only","binary","it_sector",0.105130803189545,0.828516877678572,0.899027178180877,83,-35.1865004571425
+"Stage 2 (MLE): succeeded vs unsuccessful, attempted only","binary","age_class",0.158429412583226,0.222984892297664,0.477397893395903,83,-35.1865004571425
+"Stage 2 (MLE): succeeded vs unsuccessful, attempted only","binary","obs_belief",0.4351251344073,0.321694255375977,0.176181977348434,83,-35.1865004571425
+"Stage 2 (MLE): succeeded vs unsuccessful, attempted only","binary","rep_underst",0.430591527322918,0.295883482242382,0.145593432245184,83,-35.1865004571425
+"Stage 2 (MLE): succeeded vs unsuccessful, attempted only","binary","score_imp",-0.172753217298462,0.357190214459432,0.62863792003009,83,-35.1865004571425
+"Stage 2 (MLE): succeeded vs unsuccessful, attempted only","binary","price_sens",0.151273701078733,0.276270010752022,0.58399581652963,83,-35.1865004571425
+"Stage 2 (MLE): succeeded vs unsuccessful, attempted only","binary","female",-0.954545237946987,0.698021604365248,0.171468325851754,83,-35.1865004571425
+"Stage 2 (Firth): succeeded vs unsuccessful, attempted only","binary","const",-2.59744067037563,2.20923961776107,0.239707965885175,83,-24.5487546919666
+"Stage 2 (Firth): succeeded vs unsuccessful, attempted only","binary","tech_skill",0.27082058864932,0.124452804450208,0.029548480210444,83,-24.5487546919666
+"Stage 2 (Firth): succeeded vs unsuccessful, attempted only","binary","it_sector",0.100763441125251,0.75417806576017,0.893713377674997,83,-24.5487546919666
+"Stage 2 (Firth): succeeded vs unsuccessful, attempted only","binary","age_class",0.12213973370009,0.201519542351306,0.54445250569817,83,-24.5487546919666
+"Stage 2 (Firth): succeeded vs unsuccessful, attempted only","binary","obs_belief",0.366719722484786,0.29240018978882,0.209780002251736,83,-24.5487546919666
+"Stage 2 (Firth): succeeded vs unsuccessful, attempted only","binary","rep_underst",0.361835462295087,0.270218873866635,0.180555746299665,83,-24.5487546919666
+"Stage 2 (Firth): succeeded vs unsuccessful, attempted only","binary","score_imp",-0.135283191641548,0.32715244141577,0.67922765596807,83,-24.5487546919666
+"Stage 2 (Firth): succeeded vs unsuccessful, attempted only","binary","price_sens",0.137205977972742,0.250542387256751,0.583942009940368,83,-24.5487546919666
+"Stage 2 (Firth): succeeded vs unsuccessful, attempted only","binary","female",-0.798848093567831,0.63485617357786,0.208278400874704,83,-24.5487546919666
+"Multinomial logit","Attempted unsuccessfully vs never","const",-4.69430052507618,1.8004922769598,0.00912775744297481,206,-123.285823871765
+"Multinomial logit","Attempted unsuccessfully vs never","tech_skill",0.385382919110666,0.128944124011551,0.00280112923189049,206,-123.285823871765
+"Multinomial logit","Attempted unsuccessfully vs never","it_sector",0.438959313331821,0.738542990322695,0.552272350586978,206,-123.285823871765
+"Multinomial logit","Attempted unsuccessfully vs never","age_class",-0.127490802575936,0.182856244854336,0.485665906208845,206,-123.285823871765
+"Multinomial logit","Attempted unsuccessfully vs never","obs_belief",-0.116967805030218,0.245780180556572,0.634142673845796,206,-123.285823871765
+"Multinomial logit","Attempted unsuccessfully vs never","rep_underst",-0.19522807885965,0.25149879899412,0.43759637498283,206,-123.285823871765
+"Multinomial logit","Attempted unsuccessfully vs never","score_imp",0.603696605823813,0.29337973674168,0.0396159540776107,206,-123.285823871765
+"Multinomial logit","Attempted unsuccessfully vs never","price_sens",0.0319544137955458,0.233951100809959,0.891358148783944,206,-123.285823871765
+"Multinomial logit","Attempted unsuccessfully vs never","female",0.493619858342889,0.611640440275792,0.419641971220356,206,-123.285823871765
+"Multinomial logit","Attempted successfully vs never","const",-7.40687598515904,1.77615056911776,3.04352828597795e-05,206,-123.285823871765
+"Multinomial logit","Attempted successfully vs never","tech_skill",0.717122172990604,0.112823354317755,2.06872913202554e-10,206,-123.285823871765
 "Multinomial logit","Attempted successfully vs never","it_sector",0.788334156021436,0.588082279654527,0.180077397043577,206,-123.285823871765
-"Multinomial logit","Attempted successfully vs never","age_class",0.0602159738631206,0.160320663781901,0.70721645874379,206,-123.285823871765
-"Multinomial logit","Attempted successfully vs never","obs_belief",0.219289829826234,0.233179371141241,0.346994942593523,206,-123.285823871765
-"Multinomial logit","Attempted successfully vs never","rep_underst",0.145398006209792,0.207338426881975,0.483141190032494,206,-123.285823871765
-"Multinomial logit","Attempted successfully vs never","score_imp",0.443619311522765,0.260623690533517,0.0887281901621276,206,-123.285823871765
-"Multinomial logit","Attempted successfully vs never","price_sens",0.167334951258697,0.208077556906294,0.421284309427306,206,-123.285823871765
-"Multinomial logit","Attempted successfully vs never","female",-0.436259390449567,0.493776319553524,0.376957419482075,206,-123.285823871765
+"Multinomial logit","Attempted successfully vs never","age_class",0.0602159738631203,0.160320663781901,0.707216458743791,206,-123.285823871765
+"Multinomial logit","Attempted successfully vs never","obs_belief",0.219289829826233,0.233179371141239,0.34699494259352,206,-123.285823871765
+"Multinomial logit","Attempted successfully vs never","rep_underst",0.145398006209791,0.207338426881976,0.483141190032496,206,-123.285823871765
+"Multinomial logit","Attempted successfully vs never","score_imp",0.443619311522765,0.260623690533516,0.0887281901621267,206,-123.285823871765
+"Multinomial logit","Attempted successfully vs never","price_sens",0.167334951258697,0.208077556906296,0.421284309427312,206,-123.285823871765
+"Multinomial logit","Attempted successfully vs never","female",-0.436259390449568,0.493776319553524,0.376957419482074,206,-123.285823871765
