@@ -136,11 +136,17 @@ def load_and_recode(csv_path: Path, adult_only: bool = True) -> pd.DataFrame:
         "35 - 44 anni": "35-54", "45 - 54 anni": "35-54",
         "55 - 64 anni": "55+", "65 anni o più": "55+",
     }
+    band4_map = {
+        "Meno di 18 anni": "18-34", "18 - 24 anni": "18-34", "25 - 34 anni": "18-34",
+        "35 - 44 anni": "35-54", "45 - 54 anni": "35-54",
+        "55 - 64 anni": "55-64", "65 anni o più": "65+",
+    }
 
     d = pd.DataFrame(index=raw.index)
     d["age_raw"] = raw["age_group"]
     d["age_class"] = raw["age_group"].map(age_map)
     d["age_band"] = raw["age_group"].map(band_map)
+    d["age_band4"] = raw["age_group"].map(band4_map)
     d["gender"] = raw["gender"]
     d["premium_wtp_raw"] = raw["premium_wtp_raw"]
     d["repair_wtp_raw"] = raw["repair_wtp_raw"]
@@ -167,6 +173,18 @@ def load_and_recode(csv_path: Path, adult_only: bool = True) -> pd.DataFrame:
     ).astype(int)
     d["score_imp"] = raw["repair_score_imp"].astype(float)
     d["rep_underst"] = raw["repair_eval_capacity"].astype(float)
+    # Additional substantive items (Items 19–24)
+    d["perf_imp"] = raw["performance_imp_raw"].map(imp_map)
+    d["orig_parts_imp"] = raw["orig_parts_imp"].astype(float)
+    d["parts_barrier_belief"] = raw["parts_barrier_belief_raw"].map(agr_map)
+    d["battery_health_belief"] = raw["battery_health_belief_raw"].map(agr_map)
+    d["repair_warranty_val"] = raw["repair_warranty_val"].astype(float)
+    info_s = raw["info_sought_multi"].fillna("")
+    d["info_est_cost"] = info_s.str.contains("Costo stimato della riparazione.", regex=False).astype(int)
+    d["info_orig_parts"] = info_s.str.contains("Disponibilità di pezzi di ricambio originali.", regex=False).astype(int)
+    d["info_repair_time"] = info_s.str.contains("Tempo necessario per la riparazione.", regex=False).astype(int)
+    d["info_rem_life"] = info_s.str.contains("Vita utile stimata residua dopo la riparazione.", regex=False).astype(int)
+    d["info_new_device"] = info_s.str.contains("Opzioni per un dispositivo nuovo con caratteristiche superiori.", regex=False).astype(int)
     return d
 
 
@@ -513,7 +531,7 @@ def brant_test(y: np.ndarray, X_df: pd.DataFrame):
     return pd.DataFrame(rows)
 
 
-def compute_raking_weights(df: pd.DataFrame, target_female: float, target_age: dict):
+def compute_raking_weights(df: pd.DataFrame, target_female: float, target_age: dict, age_col: str = "age_band"):
     bin_mask = df["gender"].isin(["Donna", "Uomo"]).values
     n_binary = int(bin_mask.sum())
     n_all = len(df)
@@ -525,7 +543,7 @@ def compute_raking_weights(df: pd.DataFrame, target_female: float, target_age: d
             m = bin_mask & (df["gender"].values == g)
             w_full[m] *= tg / w_full[m].sum()
         for a, ta in t_age.items():
-            m = df["age_band"].values == a
+            m = df[age_col].values == a
             w_full[m] *= ta / w_full[m].sum()
     deff = float(len(w_full) * np.sum(w_full**2) / (np.sum(w_full) ** 2))
     return w_full, deff
@@ -691,7 +709,27 @@ def main():
     print(f"[Sec 4.1] Age 55-64: {int((d['age_raw']=='55 - 64 anni').sum())} ({100*(d['age_raw']=='55 - 64 anni').mean():.1f}%), "
           f"Age 65+: {int((d['age_raw']=='65 anni o più').sum())} ({100*(d['age_raw']=='65 anni o più').mean():.1f}%)")
     print(f"[Sec 4.1] Repair WTP mean=€{d['repair_wtp'].mean():.1f}, median=€{d['repair_wtp'].median():.0f} | "
-          f"Info paradox: low_cap={100*low_cap.mean():.1f}%, high_sc={100*high_sc.mean():.1f}%, both={100*(low_cap & high_sc).mean():.1f}%, rho={rho:.3f} (p={rho_p:.3f})")
+          f"Info paradox: low_cap={100*low_cap.mean():.1f}% (n={int(low_cap.sum())}), "
+          f"high_sc={100*high_sc.mean():.1f}% (n={int(high_sc.sum())}), "
+          f"both={100*(low_cap & high_sc).mean():.1f}% (n={int((low_cap & high_sc).sum())}), "
+          f"P(high_sc|low_cap)={100*high_sc[low_cap].mean():.1f}%, "
+          f"P(high_sc|med/high_cap)={100*high_sc[~low_cap].mean():.1f}% (n={int((high_sc & ~low_cap).sum())}/{int((~low_cap).sum())}), "
+          f"rho={rho:.3f} (p={rho_p:.3f})")
+    print(f"[Sec 4.1 Items 19-24] perf_imp={d['perf_imp'].mean():.2f} (>=4: {100*(d['perf_imp']>=4).mean():.1f}%), "
+          f"orig_parts_imp={d['orig_parts_imp'].mean():.2f} (>=4: {100*(d['orig_parts_imp']>=4).mean():.1f}%), "
+          f"parts_barrier={d['parts_barrier_belief'].mean():.2f} (>=4: {100*(d['parts_barrier_belief']>=4).mean():.1f}%), "
+          f"battery_health={d['battery_health_belief'].mean():.2f} (>=4: {100*(d['battery_health_belief']>=4).mean():.1f}%), "
+          f"repair_warranty={d['repair_warranty_val'].mean():.2f} (>=4: {100*(d['repair_warranty_val']>=4).mean():.1f}%)")
+    print(f"[Sec 4.1 Item 20 info] est_cost={100*d['info_est_cost'].mean():.1f}%, "
+          f"orig_parts={100*d['info_orig_parts'].mean():.1f}%, "
+          f"repair_time={100*d['info_repair_time'].mean():.1f}%, "
+          f"rem_life={100*d['info_rem_life'].mean():.1f}%, "
+          f"new_device={100*d['info_new_device'].mean():.1f}%")
+    men_m = d["gender"] == "Uomo"; wom_m = d["gender"] == "Donna"
+    print(f"[Sec 4.3 Gender DIY/Skill] Men DIY={100*d.loc[men_m,'diy'].mean():.1f}% ({int(d.loc[men_m,'diy'].sum())}/{int(men_m.sum())}), "
+          f"Women DIY={100*d.loc[wom_m,'diy'].mean():.1f}% ({int(d.loc[wom_m,'diy'].sum())}/{int(wom_m.sum())}), "
+          f"gap={100*(d.loc[men_m,'diy'].mean()-d.loc[wom_m,'diy'].mean()):.1f} pp | "
+          f"Men skill={d.loc[men_m,'tech_skill'].mean():.2f}, Women skill={d.loc[wom_m,'tech_skill'].mean():.2f}")
 
     # ------------------------------------------------------------------
     # Table 3: Model 1 — Ordinal Logit
@@ -978,44 +1016,59 @@ def main():
           f"score_imp b={m2_fals3.params['score_imp']:.3f} (p={m2_fals3.pvalues['score_imp']:.3f})")
 
     # ------------------------------------------------------------------
-    # Table 6: Post-stratification Raking (adding M1 score_imp & Spike mean WTP)
+    # Table 6: Post-stratification Raking (A: 3-band ISTAT, B: alt, C: 4-band ISTAT)
     # ------------------------------------------------------------------
-    wA, deffA = compute_raking_weights(d, 0.517, {"18-34": 0.209, "35-54": 0.346, "55+": 0.445})
-    wB, deffB = compute_raking_weights(d, 0.510, {"18-34": 0.230, "35-54": 0.350, "55+": 0.420})
+    wA, deffA = compute_raking_weights(d, 0.517, {"18-34": 0.209, "35-54": 0.346, "55+": 0.445}, age_col="age_band")
+    wB, deffB = compute_raking_weights(d, 0.510, {"18-34": 0.230, "35-54": 0.350, "55+": 0.420}, age_col="age_band")
+    wC, deffC = compute_raking_weights(
+        d, 0.517, {"18-34": 0.209, "35-54": 0.346, "55-64": 0.155, "65+": 0.290}, age_col="age_band4"
+    )
     m1_A = fit_weighted_polr(d["wtp_class"].values, d[X1_COLS], wA)
     m1_B = fit_weighted_polr(d["wtp_class"].values, d[X1_COLS], wB)
+    m1_C = fit_weighted_polr(d["wtp_class"].values, d[X1_COLS], wC)
     m2_A = fit_weighted_logit(d["diy"].values, d[X2_COLS], wA)
     m2_B = fit_weighted_logit(d["diy"].values, d[X2_COLS], wB)
+    m2_C = fit_weighted_logit(d["diy"].values, d[X2_COLS], wC)
     wtp_A = fit_weibull_aft(X1_aft, L75, U75, weights=wA, compute_se=False)["mean_wtp"]
     wtp_B = fit_weibull_aft(X1_aft, L75, U75, weights=wB, compute_se=False)["mean_wtp"]
+    wtp_C = fit_weibull_aft(X1_aft, L75, U75, weights=wC, compute_se=False)["mean_wtp"]
     sp_A = fit_spike_aft(X1_aft, d["wtp_class"].values, "rc75", dist="weibull",
                          weights=wA, init_amt_params=r_amt["params"], compute_se=False)["mean_wtp"]
     sp_B = fit_spike_aft(X1_aft, d["wtp_class"].values, "rc75", dist="weibull",
                          weights=wB, init_amt_params=r_amt["params"], compute_se=False)["mean_wtp"]
+    sp_C = fit_spike_aft(X1_aft, d["wtp_class"].values, "rc75", dist="weibull",
+                         weights=wC, init_amt_params=r_amt["params"], compute_se=False)["mean_wtp"]
 
     t6 = pd.DataFrame([
-        ("M1: repairability importance (b; p)", f"{m1.params['rep_imp']:.3f}; {m1.pvalues['rep_imp']:.3f}", f"{m1_A['rep_imp'][0]:.3f}; {m1_A['rep_imp'][2]:.3f}", f"{m1_B['rep_imp'][0]:.3f}; {m1_B['rep_imp'][2]:.3f}"),
-        ("M1: price sensitivity (b; p)", f"{m1.params['price_sens']:.3f}; {m1.pvalues['price_sens']:.3f}", f"{m1_A['price_sens'][0]:.3f}; {m1_A['price_sens'][2]:.3f}", f"{m1_B['price_sens'][0]:.3f}; {m1_B['price_sens'][2]:.3f}"),
-        ("M1: age class (b; p)", f"{m1.params['age_class']:.3f}; {m1.pvalues['age_class']:.3f}", f"{m1_A['age_class'][0]:.3f}; {m1_A['age_class'][2]:.3f}", f"{m1_B['age_class'][0]:.3f}; {m1_B['age_class'][2]:.3f}"),
-        ("M1: technical skill (p)", f"{m1.pvalues['tech_skill']:.3f}", f"{m1_A['tech_skill'][2]:.3f}", f"{m1_B['tech_skill'][2]:.3f}"),
-        ("M1: repair-score importance (b; p)", f"{m1.params['score_imp']:.3f}; {m1.pvalues['score_imp']:.3f}", f"{m1_A['score_imp'][0]:.3f}; {m1_A['score_imp'][2]:.3f}", f"{m1_B['score_imp'][0]:.3f}; {m1_B['score_imp'][2]:.3f}"),
-        ("M2: technical skill (OR; p)", f"{np.exp(m2.params['tech_skill']):.2f}; <0.001", f"{m2_A['tech_skill'][1]:.2f}; <0.001", f"{m2_B['tech_skill'][1]:.2f}; <0.001"),
-        ("M2: IT sector (OR; p)", f"{np.exp(m2.params['it_sector']):.2f}; {m2.pvalues['it_sector']:.3f}", f"{m2_A['it_sector'][1]:.2f}; {m2_A['it_sector'][3]:.3f}", f"{m2_B['it_sector'][1]:.2f}; {m2_B['it_sector'][3]:.3f}"),
-        ("M2: obsolescence belief (OR; p)", f"{np.exp(m2.params['obs_belief']):.2f}; {m2.pvalues['obs_belief']:.3f}", f"{m2_A['obs_belief'][1]:.2f}; {m2_A['obs_belief'][3]:.3f}", f"{m2_B['obs_belief'][1]:.2f}; {m2_B['obs_belief'][3]:.3f}"),
-        ("M2: age class (OR; p)", f"{np.exp(m2.params['age_class']):.2f}; {m2.pvalues['age_class']:.3f}", f"{m2_A['age_class'][1]:.2f}; {m2_A['age_class'][3]:.3f}", f"{m2_B['age_class'][1]:.2f}; {m2_B['age_class'][3]:.3f}"),
-        ("Cost as primary repair barrier", f"{100*d['cost_barrier'].mean():.1f}%", f"{100*np.average(d['cost_barrier'], weights=wA):.1f}%", f"{100*np.average(d['cost_barrier'], weights=wB):.1f}%"),
-        ("Mean stated WTP, Weibull (EUR)", f"{r_weib['mean_wtp']:.2f}", f"{wtp_A:.2f}", f"{wtp_B:.2f}"),
-        ("Mean stated WTP, Spike single-index (EUR)", f"{r_spike['mean_wtp']:.2f}", f"{sp_A:.2f}", f"{sp_B:.2f}"),
-        ("Non-binary/undisclosed respondents' age-calibration weight sum", "—", f"{wA[~d['binary_gender'].values].sum():.3f}", f"{wB[~d['binary_gender'].values].sum():.3f}"),
-    ], columns=["Quantity", "Unweighted", "Raking A (ISTAT)", "Raking B (alt.)"])
+        ("M1: repairability importance (b; p)", f"{m1.params['rep_imp']:.3f}; {m1.pvalues['rep_imp']:.3f}", f"{m1_A['rep_imp'][0]:.3f}; {m1_A['rep_imp'][2]:.3f}", f"{m1_B['rep_imp'][0]:.3f}; {m1_B['rep_imp'][2]:.3f}", f"{m1_C['rep_imp'][0]:.3f}; {m1_C['rep_imp'][2]:.3f}"),
+        ("M1: price sensitivity (b; p)", f"{m1.params['price_sens']:.3f}; {m1.pvalues['price_sens']:.3f}", f"{m1_A['price_sens'][0]:.3f}; {m1_A['price_sens'][2]:.3f}", f"{m1_B['price_sens'][0]:.3f}; {m1_B['price_sens'][2]:.3f}", f"{m1_C['price_sens'][0]:.3f}; {m1_C['price_sens'][2]:.3f}"),
+        ("M1: age class (b; p)", f"{m1.params['age_class']:.3f}; {m1.pvalues['age_class']:.3f}", f"{m1_A['age_class'][0]:.3f}; {m1_A['age_class'][2]:.3f}", f"{m1_B['age_class'][0]:.3f}; {m1_B['age_class'][2]:.3f}", f"{m1_C['age_class'][0]:.3f}; {m1_C['age_class'][2]:.3f}"),
+        ("M1: technical skill (p)", f"{m1.pvalues['tech_skill']:.3f}", f"{m1_A['tech_skill'][2]:.3f}", f"{m1_B['tech_skill'][2]:.3f}", f"{m1_C['tech_skill'][2]:.3f}"),
+        ("M1: repair-score importance (b; p)", f"{m1.params['score_imp']:.3f}; {m1.pvalues['score_imp']:.3f}", f"{m1_A['score_imp'][0]:.3f}; {m1_A['score_imp'][2]:.3f}", f"{m1_B['score_imp'][0]:.3f}; {m1_B['score_imp'][2]:.3f}", f"{m1_C['score_imp'][0]:.3f}; {m1_C['score_imp'][2]:.3f}"),
+        ("M2: technical skill (OR; p)", f"{np.exp(m2.params['tech_skill']):.2f}; <0.001", f"{m2_A['tech_skill'][1]:.2f}; <0.001", f"{m2_B['tech_skill'][1]:.2f}; <0.001", f"{m2_C['tech_skill'][1]:.2f}; <0.001"),
+        ("M2: IT sector (OR; p)", f"{np.exp(m2.params['it_sector']):.2f}; {m2.pvalues['it_sector']:.3f}", f"{m2_A['it_sector'][1]:.2f}; {m2_A['it_sector'][3]:.3f}", f"{m2_B['it_sector'][1]:.2f}; {m2_B['it_sector'][3]:.3f}", f"{m2_C['it_sector'][1]:.2f}; {m2_C['it_sector'][3]:.3f}"),
+        ("M2: obsolescence belief (OR; p)", f"{np.exp(m2.params['obs_belief']):.2f}; {m2.pvalues['obs_belief']:.3f}", f"{m2_A['obs_belief'][1]:.2f}; {m2_A['obs_belief'][3]:.3f}", f"{m2_B['obs_belief'][1]:.2f}; {m2_B['obs_belief'][3]:.3f}", f"{m2_C['obs_belief'][1]:.2f}; {m2_C['obs_belief'][3]:.3f}"),
+        ("M2: age class (OR; p)", f"{np.exp(m2.params['age_class']):.2f}; {m2.pvalues['age_class']:.3f}", f"{m2_A['age_class'][1]:.2f}; {m2_A['age_class'][3]:.3f}", f"{m2_B['age_class'][1]:.2f}; {m2_B['age_class'][3]:.3f}", f"{m2_C['age_class'][1]:.2f}; {m2_C['age_class'][3]:.3f}"),
+        ("Cost as primary repair barrier", f"{100*d['cost_barrier'].mean():.1f}%", f"{100*np.average(d['cost_barrier'], weights=wA):.1f}%", f"{100*np.average(d['cost_barrier'], weights=wB):.1f}%", f"{100*np.average(d['cost_barrier'], weights=wC):.1f}%"),
+        ("Mean stated WTP, Weibull (EUR)", f"{r_weib['mean_wtp']:.2f}", f"{wtp_A:.2f}", f"{wtp_B:.2f}", f"{wtp_C:.2f}"),
+        ("Mean stated WTP, Spike single-index (EUR)", f"{r_spike['mean_wtp']:.2f}", f"{sp_A:.2f}", f"{sp_B:.2f}", f"{sp_C:.2f}"),
+        ("Kish design effect (max weight)", "1.000 (1.00)", f"{deffA:.3f} ({wA.max():.2f})", f"{deffB:.3f} ({wB.max():.2f})", f"{deffC:.3f} ({wC.max():.2f})"),
+        ("Non-binary/undisclosed respondents' age-calibration weight sum", "—", f"{wA[~d['binary_gender'].values].sum():.3f}", f"{wB[~d['binary_gender'].values].sum():.3f}", f"{wC[~d['binary_gender'].values].sum():.3f}"),
+    ], columns=["Quantity", "Unweighted", "Raking A (ISTAT)", "Raking B (alt.)", "Raking C (4-band)"])
     t6.to_csv(OUT_DIR / "table6_post_stratification_raking.csv", index=False)
     print(f"[Table 6] M1 score_imp: Unw={m1.params['score_imp']:.3f} (p={m1.pvalues['score_imp']:.3f}), "
           f"RkA={m1_A['score_imp'][0]:.3f} (p={m1_A['score_imp'][2]:.3f}), "
-          f"RkB={m1_B['score_imp'][0]:.3f} (p={m1_B['score_imp'][2]:.3f}) | "
-          f"Spike WTP: Unw=€{r_spike['mean_wtp']:.2f}, RkA=€{sp_A:.2f}, RkB=€{sp_B:.2f}")
+          f"RkB={m1_B['score_imp'][0]:.3f} (p={m1_B['score_imp'][2]:.3f}), "
+          f"RkC={m1_C['score_imp'][0]:.3f} (p={m1_C['score_imp'][2]:.3f})")
     print(f"[Table 6] M2 score_imp: Unw={m2.params['score_imp']:.3f} (p={m2.pvalues['score_imp']:.3f}), "
           f"RkA={m2_A['score_imp'][0]:.3f} (p={m2_A['score_imp'][3]:.3f}), "
-          f"RkB={m2_B['score_imp'][0]:.3f} (p={m2_B['score_imp'][3]:.3f})")
+          f"RkB={m2_B['score_imp'][0]:.3f} (p={m2_B['score_imp'][3]:.3f}), "
+          f"RkC={m2_C['score_imp'][0]:.3f} (p={m2_C['score_imp'][3]:.3f})")
+    print(f"[Table 6] Weights: RkA DEFF={deffA:.3f} [{wA.min():.2f}, {wA.max():.2f}], "
+          f"RkB DEFF={deffB:.3f} [{wB.min():.2f}, {wB.max():.2f}], "
+          f"RkC DEFF={deffC:.3f} [{wC.min():.2f}, {wC.max():.2f}]")
+    print(f"[Table 6] WTP: Weibull Unw=€{r_weib['mean_wtp']:.2f}, RkA=€{wtp_A:.2f}, RkB=€{wtp_B:.2f}, RkC=€{wtp_C:.2f} | "
+          f"Spike Unw=€{r_spike['mean_wtp']:.2f}, RkA=€{sp_A:.2f}, RkB=€{sp_B:.2f}, RkC=€{sp_C:.2f}")
 
     # ------------------------------------------------------------------
     # Appendix B: Tables B1–B15
@@ -1136,14 +1189,15 @@ def main():
                           "Value": float(variance_inflation_factor(vif_design.values, j))})
     pd.DataFrame(corr_rows).to_csv(OUT_DIR / "tableB6_correlations_vif.csv", index=False)
 
-    # Table B7: Nested Model 1
+    # Table B7: Nested Model 1 (passing explicitly through Table 3 baseline as Spec 4)
     occ = occupation_dummies(d)
-    model1_base = pd.concat([d[["eco_belief", "age_class", "female"]], occ], axis=1)
+    model1_base = d[["eco_belief", "age_class", "female"]].copy()
     nested_designs = [
         ("Spec 1", model1_base),
         ("Spec 2", pd.concat([model1_base, d[["price_sens", "tech_skill"]]], axis=1)),
         ("Spec 3", pd.concat([model1_base, d[["price_sens", "tech_skill", "obs_belief", "dur_imp"]]], axis=1)),
         ("Spec 4", pd.concat([model1_base, d[["price_sens", "tech_skill", "obs_belief", "dur_imp", "rep_imp", "score_imp"]]], axis=1)),
+        ("Spec 5", pd.concat([model1_base, d[["price_sens", "tech_skill", "obs_belief", "dur_imp", "rep_imp", "score_imp"]], occ], axis=1)),
     ]
     nested_rows = []
     previous_ll, previous_k = None, None
@@ -1162,7 +1216,14 @@ def main():
                 "N": N,
             })
         previous_ll, previous_k = mod.llf, design.shape[1]
-    pd.DataFrame(nested_rows).to_csv(OUT_DIR / "tableB7_nested_model1.csv", index=False)
+    tb7_df = pd.DataFrame(nested_rows)
+    tb7_df.to_csv(OUT_DIR / "tableB7_nested_model1.csv", index=False)
+    print("\n[Table B7] Nested Model 1 summary:")
+    for sp_lbl in ["Spec 1", "Spec 2", "Spec 3", "Spec 4", "Spec 5"]:
+        sub_b7 = tb7_df[tb7_df["Specification"] == sp_lbl]
+        eco_r = sub_b7[sub_b7["Regressor"] == "eco_belief"].iloc[0]
+        print(f"  {sp_lbl}: LL={eco_r['LogLik']:.3f}, LR={eco_r['LR_vs_previous']}, df={eco_r['LR_df']}, p={eco_r['LR_p']} | "
+              f"eco={eco_r['Coefficient']:.3f} (SE={eco_r['SE']:.3f}, p={eco_r['p_value']:.3f})")
 
     # Table B8: Three-state DIY (adding Firth Stage 2)
     diy_state = np.where(d["diy"] == 0, 0, np.where(d["diy_succ"] == 1, 2, 1))
@@ -1241,7 +1302,10 @@ def main():
          "eco_belief", "score_imp", "rep_underst", "cost_barrier", "lifespan_4plus"] +
         list(occ.columns) + list(age_band.columns) + list(age_cohort.columns) +
         [f"wtp_class_{i}" for i in range(5)] +
-        ["diy_never", "diy_unsuccessful", "diy_successful", "gender_nonbinary_undisclosed"]
+        ["diy_never", "diy_unsuccessful", "diy_successful", "gender_nonbinary_undisclosed"] +
+        ["perf_imp", "orig_parts_imp", "parts_barrier_belief", "battery_health_belief",
+         "repair_warranty_val", "info_est_cost", "info_orig_parts", "info_repair_time",
+         "info_rem_life", "info_new_device"]
     ))
     desc_frame = pd.concat([
         d.assign(binary_gender=d["binary_gender"].astype(int), diy_state=diy_state),

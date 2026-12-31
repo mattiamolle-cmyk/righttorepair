@@ -82,11 +82,28 @@ def main():
 
     # Panel B: Stated WTP premium distribution
     table4 = pd.read_csv(rep.OUT_DIR / "table4_interval_and_spike_wtp.csv")
-    mean_row = table4.loc[
+    tb2b = pd.read_csv(rep.OUT_DIR / "tableB2b_distributional_turnbull.csv")
+    mean_row_rc75 = table4.loc[
         table4["Regressor"] == "Mean WTP, rc75 (EUR; individual average)"
     ].iloc[0]
-    mean_one_part = float(mean_row["One_part_Weibull"])
-    mean_spike = float(mean_row["Spike_single_index"])
+    mean_row_gap = table4.loc[
+        table4["Regressor"] == "Mean WTP, gap100 (EUR; individual average)"
+    ].iloc[0]
+    mean_one_part_rc75 = float(mean_row_rc75["One_part_Weibull"])
+    mean_spike_rc75 = float(mean_row_rc75["Spike_single_index"])
+    mean_spike_gap100 = float(mean_row_gap["Spike_single_index"])
+    tb_rc75 = float(
+        tb2b.loc[
+            (tb2b["Coding"] == "rc75") & (tb2b["Model_family"] == "Turnbull (nonparametric)"),
+            "Mean_WTP_EUR",
+        ].iloc[0]
+    )
+    tb_gap100 = float(
+        tb2b.loc[
+            (tb2b["Coding"] == "gap100") & (tb2b["Model_family"] == "Turnbull (nonparametric)"),
+            "Mean_WTP_EUR",
+        ].iloc[0]
+    )
     wtp_labels = ["€0", "≤ €25", "≤ €50", "≤ €75", "≥ €100"]
     wtp_counts = d["wtp_class"].value_counts().sort_index().values
     wtp_pct = 100 * wtp_counts / N
@@ -96,14 +113,17 @@ def main():
     axes[1].set_xticklabels(wtp_labels)
     axes[1].set_ylabel("Share of adult respondents (%)")
     axes[1].set_xlabel("Stated upfront premium class (on a €500 device)")
-    axes[1].set_ylim(0, 40)
+    axes[1].set_ylim(0, 50)
     axes[1].set_title("B. Stated Premium for Certified Repairability", fontweight="bold", loc="left", pad=10)
     for bar, v, cnt in zip(bars, wtp_pct, wtp_counts):
         axes[1].text(bar.get_x() + bar.get_width() / 2, v + 0.9, f"{v:.1f}%\n(n={cnt})", ha="center", va="bottom", fontsize=8.2)
-    axes[1].annotate(
-        f"Mean WTP:\n€{mean_one_part:.1f} (Weibull)\n€{mean_spike:.1f} (Spike)",
-        xy=(1.55, 29), xytext=(2.85, 30.5),
-        fontsize=8.5, bbox=dict(boxstyle="round,pad=0.35", fc="#F4F6F7", ec="#BDC3C7"),
+    axes[1].text(
+        0.98, 0.97,
+        f"Turnbull LB: €{tb_rc75:.1f} (rc75) / €{tb_gap100:.1f} (gap100)\n"
+        f"Weibull Spike: €{mean_spike_rc75:.1f} (rc75) / €{mean_spike_gap100:.1f} (gap100)\n"
+        f"Weibull 1-part: €{mean_one_part_rc75:.1f} (rc75)",
+        transform=axes[1].transAxes, ha="right", va="top",
+        fontsize=7.6, bbox=dict(boxstyle="round,pad=0.35", fc="#F4F6F7", ec="#BDC3C7"),
     )
 
     fig.suptitle(f"Descriptive Evidence: Limit-Pricing Barrier and Compressed WTP Premium (N = {N})", fontsize=11.5, fontweight="bold", y=1.01)

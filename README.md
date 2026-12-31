@@ -14,8 +14,8 @@ This repository contains the anonymized survey dataset, full bilingual codebook,
 - **Empirical analysis:** Cross-sectional exploratory pilot survey administered in Italy (April 14 – May 7, 2026). Of 213 complete responses collected across 24 substantive items, **N = 206 adult respondents** form the primary analytic sample (excluding 7 respondents aged under 18; full-sample sensitivity checks on $N = 213$ are included in both scripts).
 - **Headline reproducible findings ($N = 206$):**
   - **Monetary barrier:** 80.1% abandon out-of-warranty repair because quotes approach replacement cost.
-  - **Information paradox:** 68.0% report low self-assessed capacity to evaluate repairability while 68.4% attach high importance to a certified repairability score (Spearman $\rho = 0.170, p = 0.014$).
-  - **Compressed WTP premium:** The Jensen-corrected sample-average mean stated premium for certified repairability on a €500 device under baseline `rc75` coding is **€39.45** for the one-part Weibull (95% bootstrap CI: €34.47–€45.41), **€36.13** for the single-index spike/hurdle model (95% CI: €31.38–€41.43), and **€36.22** for the two-part model; under the exhaustive gap-merged partition (`gap100`), the corresponding means are **€46.16** (95% CI: €38.60–€56.20), **€42.66** (95% CI: €35.60–€51.25), and **€42.81**. Distribution-free Turnbull (1976) lower-bound means are **€24.64** (SE €1.79) under `rc75` and **€27.79** (SE €2.25) under `gap100`. Ecological belief is null in the full model, with nested specifications indicating attenuation after durability and obsolescence beliefs enter.
+  - **Information gap:** 68.0% ($n=140$) report low self-assessed capacity to evaluate repairability and 68.4% ($n=141$) attach high importance to a certified repairability score (42.7% both; Spearman $\rho = +0.170, p = 0.014$, so high score demand is 62.9% among low-capacity and 80.3% among medium/high-capacity respondents).
+  - **Compressed WTP premium:** The Jensen-corrected sample-average mean stated premium for certified repairability on a €500 device under baseline `rc75` Weibull coding is **€39.45** (95% bootstrap CI: €34.47–€45.41), **€36.13** for the single-index spike/hurdle model (95% CI: €31.38–€41.43), and **€36.22** for the two-part model; under the exhaustive gap-merged partition (`gap100`), the corresponding Weibull means are **€46.16** (95% CI: €38.60–€56.20), **€42.66** (95% CI: €35.60–€51.25), and **€42.81**. Across both exhaustive partitions and four positive-support AFT families (Weibull, Gamma, Log-normal, Log-logistic), parametric spike means span **€36.13–€47.16** (with heavier-tailed Log-logistic and Log-normal improving AIC by 4.6–5.6 points over Weibull under `gap100`), alongside distribution-free Turnbull (1976) lower-bound means of **€24.64** (SE €1.79) under `rc75` and **€27.79** (SE €2.25) under `gap100`. Ecological belief is null in the full Item 1 model (turning marginally positive on Item 2's ex-post repair threshold, $b = 0.277, p = 0.061$), while price sensitivity is null on positive amounts ($p = 0.427$) and has a spike euro AME 95% CI crossing zero ($-\text{€}4.32, [-\text{€}9.50, +\text{€}0.17]$).
   - **Skill stratification in DIY repair:** Self-assessed technical skill predicts both DIY entry (OR = 1.83, $p < 0.001$; AUC = 0.870, CV-AUC = 0.840) and conditional success (Stage 2 MLE $b = 0.318, p = 0.022$; Firth $b = 0.271, p = 0.030$). Adding all three omitted attitudinal covariates simultaneously yields a null joint falsification test (LR $\chi^2(3) = 2.404, p = 0.493$).
 
 ---
@@ -86,7 +86,7 @@ Outputs are written to `output/tables_r/`.
 | Table 3 (Model 1: Ordinal Logit) | `table3_model1_ordinal_logit.csv` | R and Python |
 | Table 4 (Interval & Spike WTP, `rc75` & `gap100`) | `table4_interval_and_spike_wtp.csv` | R and Python |
 | Table 5 (Model 2: DIY Binary Logit) | `table5_model2_diy_logit.csv` | R and Python |
-| Table 6 (ISTAT Post-Stratification Raking) | `table6_post_stratification_raking.csv` | R and Python |
+| Table 6 (ISTAT Post-Stratification Raking: 3-band & 4-band) | `table6_post_stratification_raking.csv` | R and Python |
 | Table B1 (Binary dichotomizations) | `tableB1_binary_dichotomizations.csv` | R and Python |
 | Table B2 (Payment-card censoring sensitivity) | `tableB2_censoring_sensitivity.csv` | R and Python |
 | Table B2b (Turnbull bounds & AFT distributions) | `tableB2b_distributional_turnbull.csv` | R and Python |
@@ -94,9 +94,9 @@ Outputs are written to `output/tables_r/`.
 | Table B4 (Brant proportional-odds test) | `tableB4_brant_test.csv` | R and Python |
 | Table B5 (Occupation controls) | `tableB5_occupation_controls.csv` | R and Python |
 | Table B6 (Correlations and VIF) | `tableB6_correlations_vif.csv` | R and Python |
-| Table B7 (Nested Model 1) | `tableB7_nested_model1.csv` | R and Python |
+| Table B7 (Nested Model 1 passing through Table 3) | `tableB7_nested_model1.csv` | R and Python |
 | Table B8 (Three-state DIY + Firth Stage 2) | `tableB8_diy_three_state.csv` | R and Python |
-| Table B9 (Full descriptive statistics) | `tableB9_descriptive_stats.csv` | R and Python |
+| Table B9 (Full descriptive statistics, incl. Items 19–24) | `tableB9_descriptive_stats.csv` | R and Python |
 | Table B10 (Gender interaction) | `tableB10_gender_interaction.csv` | R and Python |
 | Table B11 (Age & Likert linearity tests) | `tableB11_linearity_tests.csv` | R and Python |
 | Table B12 (Firth participation logit) | `table4_participation_firth.csv` | R and Python |

@@ -129,15 +129,30 @@ load_and_recode <- function(path, adult_only = TRUE) {
     eco_belief       = as.numeric(factor(raw$ecological_belief_raw, levels = agr_levels)),
     cost_barrier     = as.integer(raw$primary_obstacle_raw ==
                          "Il costo della riparazione è troppo vicino al prezzo del nuovo."),
-    score_imp        = as.numeric(raw$repair_score_imp),
-    rep_underst      = as.numeric(raw$repair_eval_capacity),
-    stringsAsFactors = FALSE
+    score_imp             = as.numeric(raw$repair_score_imp),
+    rep_underst           = as.numeric(raw$repair_eval_capacity),
+    perf_imp              = as.numeric(factor(raw$performance_imp_raw, levels = imp_levels)),
+    orig_parts_imp        = as.numeric(raw$orig_parts_imp),
+    parts_barrier_belief  = as.numeric(factor(raw$parts_barrier_belief_raw, levels = agr_levels)),
+    battery_health_belief = as.numeric(factor(raw$battery_health_belief_raw, levels = agr_levels)),
+    repair_warranty_val   = as.numeric(raw$repair_warranty_val),
+    info_est_cost         = as.integer(grepl("Costo stimato della riparazione.", raw$info_sought_multi, fixed = TRUE)),
+    info_orig_parts       = as.integer(grepl("Disponibilità di pezzi di ricambio originali.", raw$info_sought_multi, fixed = TRUE)),
+    info_repair_time      = as.integer(grepl("Tempo necessario per la riparazione.", raw$info_sought_multi, fixed = TRUE)),
+    info_rem_life         = as.integer(grepl("Vita utile stimata residua dopo la riparazione.", raw$info_sought_multi, fixed = TRUE)),
+    info_new_device       = as.integer(grepl("Opzioni per un dispositivo nuovo con caratteristiche superiori.", raw$info_sought_multi, fixed = TRUE)),
+    stringsAsFactors      = FALSE
   )
   d$wtp_ord <- factor(d$wtp_num, levels = 0:4, ordered = TRUE)
   d$repair_wtp_ord <- factor(d$repair_wtp_class, levels = 0:4, ordered = TRUE)
   d$age_band <- ifelse(
     d$age_raw %in% c("Meno di 18 anni", "18 - 24 anni", "25 - 34 anni"), "18-34",
     ifelse(d$age_raw %in% c("35 - 44 anni", "45 - 54 anni"), "35-54", "55+")
+  )
+  d$age_band4 <- ifelse(
+    d$age_raw %in% c("Meno di 18 anni", "18 - 24 anni", "25 - 34 anni"), "18-34",
+    ifelse(d$age_raw %in% c("35 - 44 anni", "45 - 54 anni"), "35-54",
+           ifelse(d$age_raw == "55 - 64 anni", "55-64", "65+"))
   )
   rownames(d) <- NULL
   return(d)
@@ -698,22 +713,23 @@ cat(sprintf("[Sec 4.4.5 3-attitude falsification] LR chi2(3) = %.3f (p = %.3f) |
             ct_f3["score_imp", 1], ct_f3["score_imp", 4]))
 
 # ------------------------------------------------------------------------------
-# Table 6: Post-Stratification Raking (with M1 score_imp & Spike mean WTP)
+# Table 6: Post-Stratification Raking (A: 3-band ISTAT, B: alt, C: 4-band ISTAT)
 # ------------------------------------------------------------------------------
-run_raking <- function(dat, p_fem, p_age) {
+run_raking <- function(dat, p_fem, p_age, age_col = "age_band") {
   bin_idx <- dat$gender %in% c("Donna", "Uomo")
   n_binary <- sum(bin_idx)
   n_all <- nrow(dat)
   w_full <- rep(1, n_all)
   targets_gender <- c("Donna" = p_fem * n_binary, "Uomo" = (1 - p_fem) * n_binary)
-  targets_age <- c("18-34" = p_age[1] * n_all, "35-54" = p_age[2] * n_all, "55+" = p_age[3] * n_all)
+  targets_age <- p_age * n_all
+  age_vals <- dat[[age_col]]
   for (iter in seq_len(500)) {
     for (g in names(targets_gender)) {
       idx <- bin_idx & dat$gender == g
       w_full[idx] <- w_full[idx] * targets_gender[g] / sum(w_full[idx])
     }
     for (a in names(targets_age)) {
-      idx <- dat$age_band == a
+      idx <- age_vals == a
       w_full[idx] <- w_full[idx] * targets_age[a] / sum(w_full[idx])
     }
   }
@@ -731,8 +747,9 @@ run_raking <- function(dat, p_fem, p_age) {
        range = range(w_full), deff = deff, weights = w_full)
 }
 
-rkA <- run_raking(d, 0.517, c(0.209, 0.346, 0.445))
-rkB <- run_raking(d, 0.510, c(0.230, 0.350, 0.420))
+rkA <- run_raking(d, 0.517, c("18-34" = 0.209, "35-54" = 0.346, "55+" = 0.445), age_col = "age_band")
+rkB <- run_raking(d, 0.510, c("18-34" = 0.230, "35-54" = 0.350, "55+" = 0.420), age_col = "age_band")
+rkC <- run_raking(d, 0.517, c("18-34" = 0.209, "35-54" = 0.346, "55-64" = 0.155, "65+" = 0.290), age_col = "age_band4")
 fmt_coef_p <- function(model, term) {
   b <- coef(model)[term]; se <- sqrt(vcov(model)[term, term])
   p <- 2 * pnorm(-abs(b / se))
@@ -757,6 +774,7 @@ table6 <- data.frame(
     "Cost as primary repair barrier",
     "Mean stated WTP, Weibull (EUR)",
     "Mean stated WTP, Spike single-index (EUR)",
+    "Kish design effect (max weight)",
     "Non-binary/undisclosed respondents' age-calibration weight sum"
   ),
   Unweighted = c(
@@ -768,6 +786,7 @@ table6 <- data.frame(
     sprintf("%.1f%%", 100 * mean(d$cost_barrier)),
     sprintf("%.2f", mean_weib),
     sprintf("%.2f", sp$mean_wtp),
+    "1.000 (1.00)",
     "—"
   ),
   `Raking A (ISTAT)` = c(
@@ -779,6 +798,7 @@ table6 <- data.frame(
     sprintf("%.1f%%", rkA$cb),
     sprintf("%.2f", rkA$wtp),
     sprintf("%.2f", rkA$sp_wtp),
+    sprintf("%.3f (%.2f)", rkA$deff, max(rkA$weights)),
     sprintf("%.3f", sum(rkA$weights[!d$binary_gender]))
   ),
   `Raking B (alt.)` = c(
@@ -790,7 +810,20 @@ table6 <- data.frame(
     sprintf("%.1f%%", rkB$cb),
     sprintf("%.2f", rkB$wtp),
     sprintf("%.2f", rkB$sp_wtp),
+    sprintf("%.3f (%.2f)", rkB$deff, max(rkB$weights)),
     sprintf("%.3f", sum(rkB$weights[!d$binary_gender]))
+  ),
+  `Raking C (4-band)` = c(
+    fmt_coef_p(rkC$m1, "rep_imp"), fmt_coef_p(rkC$m1, "price_sens"),
+    fmt_coef_p(rkC$m1, "age_class"), fmt_p_only(rkC$m1, "tech_skill"),
+    fmt_coef_p(rkC$m1, "score_imp"),
+    fmt_or_p(rkC$m2, "tech_skill"), fmt_or_p(rkC$m2, "it_sector"),
+    fmt_or_p(rkC$m2, "obs_belief"), fmt_or_p(rkC$m2, "age_class"),
+    sprintf("%.1f%%", rkC$cb),
+    sprintf("%.2f", rkC$wtp),
+    sprintf("%.2f", rkC$sp_wtp),
+    sprintf("%.3f (%.2f)", rkC$deff, max(rkC$weights)),
+    sprintf("%.3f", sum(rkC$weights[!d$binary_gender]))
   ),
   check.names = FALSE, stringsAsFactors = FALSE
 )
@@ -956,12 +989,13 @@ for (v in names(vif_values)) {
 }
 write.csv(do.call(rbind, corr_rows), file.path(out_dir, "tableB6_correlations_vif.csv"), row.names = FALSE)
 
-# Table B7: Nested Model 1
+# Table B7: Nested Model 1 (passing explicitly through Table 3 baseline as Spec 4)
 spec_formulas <- list(
-  "Spec 1" = wtp_ord ~ eco_belief + age_class + female + occ_student + occ_retired + occ_self + occ_unemployed,
-  "Spec 2" = wtp_ord ~ eco_belief + age_class + female + occ_student + occ_retired + occ_self + occ_unemployed + price_sens + tech_skill,
-  "Spec 3" = wtp_ord ~ eco_belief + age_class + female + occ_student + occ_retired + occ_self + occ_unemployed + price_sens + tech_skill + obs_belief + dur_imp,
-  "Spec 4" = wtp_ord ~ eco_belief + age_class + female + occ_student + occ_retired + occ_self + occ_unemployed + price_sens + tech_skill + obs_belief + dur_imp + rep_imp + score_imp
+  "Spec 1" = wtp_ord ~ eco_belief + age_class + female,
+  "Spec 2" = wtp_ord ~ eco_belief + age_class + female + price_sens + tech_skill,
+  "Spec 3" = wtp_ord ~ eco_belief + age_class + female + price_sens + tech_skill + obs_belief + dur_imp,
+  "Spec 4" = wtp_ord ~ eco_belief + age_class + female + price_sens + tech_skill + obs_belief + dur_imp + rep_imp + score_imp,
+  "Spec 5" = wtp_ord ~ eco_belief + age_class + female + price_sens + tech_skill + obs_belief + dur_imp + rep_imp + score_imp + occ_student + occ_retired + occ_self + occ_unemployed
 )
 nested_models <- lapply(spec_formulas, function(f) polr(f, data = d, Hess = TRUE, method = "logistic"))
 nested_rows <- list()
@@ -1060,7 +1094,17 @@ descriptive_data <- data.frame(
   diy_never = as.integer(d$diy_state == "Never attempted"),
   diy_unsuccessful = as.integer(d$diy_state == "Attempted unsuccessfully"),
   diy_successful = as.integer(d$diy_state == "Attempted successfully"),
-  gender_nonbinary_undisclosed = as.integer(!d$binary_gender)
+  gender_nonbinary_undisclosed = as.integer(!d$binary_gender),
+  perf_imp = d$perf_imp,
+  orig_parts_imp = d$orig_parts_imp,
+  parts_barrier_belief = d$parts_barrier_belief,
+  battery_health_belief = d$battery_health_belief,
+  repair_warranty_val = d$repair_warranty_val,
+  info_est_cost = d$info_est_cost,
+  info_orig_parts = d$info_orig_parts,
+  info_repair_time = d$info_repair_time,
+  info_rem_life = d$info_rem_life,
+  info_new_device = d$info_new_device
 )
 desc_rows <- lapply(names(descriptive_data), function(v) {
   x <- as.numeric(descriptive_data[[v]])

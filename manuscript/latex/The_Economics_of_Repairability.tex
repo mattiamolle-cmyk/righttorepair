@@ -100,11 +100,18 @@ consumers using ordinal and binary logit models, nonparametric Turnbull
 bounds, and interval-censored spike regressions. Respondents report
 strong demand for repairability, yet the Jensen-corrected sample-average
 expected premium for a certified repairable device is €36.13 on a €500
-device under baseline coding (95\% bootstrap CI: €31.38--€41.43; €42.66,
-95\% CI: €35.60--€51.25 under an exhaustive gap-merged partition;
-Turnbull lower bounds €24.64--€27.79). Generic ecological belief is not
-independently related to monetary commitment after durability and
-obsolescence beliefs enter the specification. Eighty percent report
+device under baseline Weibull spike coding (95\% bootstrap CI:
+€31.38--€41.43; €42.66, 95\% CI: €35.60--€51.25 under an exhaustive
+gap-merged partition). Across partitions and four positive-support AFT
+families, parametric spike means span €36.13--€47.16 (with heavier-tailed
+Log-logistic and Log-normal outperforming Weibull under the gap-merged
+partition), alongside nonparametric Turnbull lower bounds of
+€24.64--€27.79. Generic ecological belief is not independently related
+to monetary commitment after durability and obsolescence beliefs enter
+the specification, and once the tautological €0 option is excluded,
+price sensitivity is null on positive amounts (with only repairability
+importance, age, and technical skill having 95\% spike euro AME
+intervals excluding zero). Eighty percent report
 repair quotes close to replacement cost as their primary barrier, and
 DIY outcomes show distinct entry and execution margins associated with
 technical skill. The model distinguishes repair-extraction from
@@ -575,18 +582,16 @@ inequality is strict; the global net-benefit condition is
 
 Full enclosure therefore requires the discounted rent gain over the best
 non-enclosing strategy to exceed the incremental period-0 implementation
-cost, as in (NB). The joint upper-bound corner
-\((\Omega_{\max},\zeta_{\max})\) is selected if marginal discounted
-aftermarket-rent gains dominate marginal barrier costs throughout the
-feasible ranges:
-\(\delta\pi\,\partial\Pi_{t=1}^{\text{gross}}/\partial\Omega \geq c_\Omega'(\Omega)\)
-and
-\(\delta\pi\,\partial\Pi_{t=1}^{\text{gross}}/\partial\zeta \geq c_\zeta'(\zeta)\).
-This is a sufficient condition, not implied by (E) or (NB). Because
-gross rents plateau once (IR-DIY) is slack, the OEM instead chooses the
-least-cost profile in \(\mathcal{E}(R)\) whenever a lower barrier pair
-already achieves that ceiling and barrier costs increase strictly.
-Outside \(\mathcal{E}(R)\), sufficiently high barrier costs can yield an
+cost, as in (NB). Because gross rents plateau across \(\mathcal{E}(R)\)
+once (IR-DIY) is slack, the OEM chooses a cost-minimizing profile
+\((\Omega_E,\zeta_E) \in \mathcal{E}(R)\) rather than over-investing in
+barriers. With strictly increasing barrier costs
+(\(c_\Omega', c_\zeta' > 0\)), the joint upper-bound corner
+\((\Omega_{\max},\zeta_{\max})\) is selected only in the boundary case
+where condition (E) holds with equality so that
+\(\mathcal{E}(R) = \{(\Omega_{\max},\zeta_{\max})\}\) (and (NB) holds),
+or in the costless special case \(c_\Omega' = c_\zeta' = 0\). Outside
+\(\mathcal{E}(R)\), sufficiently high barrier costs can yield an
 interior optimum satisfying
 \(\delta\pi\,\partial\Pi_{t=1}^{\text{gross}}/\partial\Omega = c_\Omega'(\Omega)\)
 and
@@ -655,11 +660,12 @@ profit over \(P_R \leq \bar{P}_R\) discretely against the constant
 replacement-push profit \(\Pi_{t=1}^{\text{push}}(R,\Omega,\zeta)\); an
 interior official-repair price below \(\bar{P}_R\) can be optimal if the
 boundary condition in Appendix A.1 holds and beats
-\(\Pi_{t=1}^{\text{push}}\). If marginal discounted rent gains dominate
-barrier-cost derivatives throughout their feasible ranges and no
-lower-cost profile in \(\mathcal{E}(R)\) achieves full enclosure, the
-selected profile is the joint upper-bound corner
-\((\Omega_{\max},\zeta_{\max})\). (Proof: Appendix A.1.)}
+\(\Pi_{t=1}^{\text{push}}\). Under strictly increasing barrier costs
+(\(c_\Omega', c_\zeta' > 0\)), the joint upper-bound corner
+\((\Omega_{\max},\zeta_{\max})\) is selected only in the boundary case
+where (E) holds with equality so that
+\(\mathcal{E}(R) = \{(\Omega_{\max},\zeta_{\max})\}\) (and (NB) holds),
+or in the costless special case \(c_\Omega' = c_\zeta' = 0\). (Proof: Appendix A.1.)}
 
 The second half of Proposition 1 is the comparative static that matters
 for policy: the limit-pricing corner is not a generic property of
@@ -692,9 +698,10 @@ Equilibrium}\label{asymmetric-information-and-the-pooling-equilibrium}
 
 At \(t = 0\), the consumer purchases on the basis of the expected total
 cost of ownership. Full market coverage is obtained at the uniform
-primary-market price pinned to the marginal consumer \(k_{\min}\): with
-perceived repairability \(\tilde{R}_i = \theta R + (1-\theta)E[R]\) and
-\(\alpha_i = 0\), the no-rent condition
+primary-market price pinned to the marginal consumer \(k_{\min}\):
+adopting the reduced-form linear signaling specification
+\(\tilde{R}_i = \theta R + (1-\theta)E[R]\) (rather than a full
+Bayesian posterior) with \(\alpha_i = 0\), the no-rent condition
 \(v - \lambda_0 P_0 + \delta[(1-\pi)v + \pi\max_a\{v - C_a\}] = 0\) for
 the marginal buyer determines \(P_0(k_{\min}; \tilde{R})\), and a
 uniform-pricing OEM cannot extract types below that participation
@@ -706,41 +713,58 @@ because both the repair-extraction corner and the replacement-push
 regime leave the marginal buyer \(k_{\min}\) paying total period-1
 restoration cost \(P_{\text{new}} + S\) regardless of \(R\), we have
 \(P_0'(R) = 0\) even at \(\theta = 1\). Observability therefore restores
-modularity incentives only in a \emph{non-enclosed aftermarket} where
-\(P_0'(R) > 0\)---for example through an open-market repair price
-\(P_R^{\text{open}}(R)\) disciplined by independent third-party
-repairers, or under partial coverage if a higher-\(k\) marginal buyer
-relies on independent/DIY repair. Letting \(c_q(R)\) denote the
-(increasing, convex) manufacturing cost of modularity and
+modularity incentives only in a \emph{non-enclosed aftermarket} under
+the maintained condition \(P_0'(R) > 0\)---meaning that open-market
+competition or equilibrium pricing lowers the marginal buyer's expected
+period-1 repair cost (\(dP_R^{\text{open}}(R)/dR < 0\); under monopoly
+with an extensive DIY margin, the sign of \(dP_R^{\text{open}}/dR\)
+depends on the curvature of \(f(\hat{k})\) and is not automatic), or
+under partial coverage if a higher-\(k\) marginal buyer relies on
+independent/DIY repair. Letting \(c_{\text{mfg}} \geq 0\) denote
+baseline unit manufacturing cost (independent of \(R\)), \(c_q(R)\) the
+strictly increasing, convex incremental manufacturing cost of modularity
+(\(c_q(0) = 0\)), and
 \(\tilde{\Pi}_{AF}^*(R) \equiv \sup_{(\Omega,\zeta)} \tilde{\Pi}_{AF}(R,\Omega,\zeta)\)
 the maximized net discounted aftermarket profit at \(t = 0\) (with
 period-0 barrier cost \(K(\Omega,\zeta)\) already netted out rather than
-discounted by \(\delta\pi\)), the OEM's design problem
-\(\Pi_0(R) = P_0(\theta R + (1-\theta)E[R]) - c_q(R) + \tilde{\Pi}_{AF}^*(R)\)
-at \(t = 0\) yields at \(\theta = 0\)
+discounted by \(\delta\pi\)), the OEM's design objective at \(t = 0\) is
+\(\Pi_0(R) = P_0(\theta R + (1-\theta)E[R]) - c_{\text{mfg}} - c_q(R) + \tilde{\Pi}_{AF}^*(R)\).
+Because higher modularity weakly lowers \(C_{\text{DIY}}\),
+\(\tilde{\Pi}_{AF}^*(R)\) is non-increasing in \(R\)
+(\(\tilde{\Pi}_{AF}^*(R) \leq \tilde{\Pi}_{AF}^*(0)\) for all
+\(R > 0\)), so at \(\theta = 0\) pure monotonicity yields
+\(\Pi_0(R) - \Pi_0(0) = -[c_q(R) - c_q(0)] + [\tilde{\Pi}_{AF}^*(R) - \tilde{\Pi}_{AF}^*(0)] < 0\)
+for every \(R > 0\) without requiring differentiability of
+\(\tilde{\Pi}_{AF}^*\); at points of differentiability,
 
 \[
 \left.\frac{d\Pi_0}{dR}\right|_{\theta = 0}
 = \left.\left(\theta\,\frac{\partial P_0}{\partial R} - c_q'(R) + \frac{\partial \tilde{\Pi}_{AF}^*(R)}{\partial R}\right)\right|_{\theta = 0}
-\leq -c_q'(R) < 0,\quad\quad(5)
+\leq -c_q'(R) < 0.\quad\quad(5)
 \]
 
-since higher modularity weakly lowers \(C_{\text{DIY}}\) and therefore
-cannot increase net aftermarket profit
-(\(\partial\tilde{\Pi}_{AF}^*(R)/\partial R \leq 0\)). The unregulated
+The unregulated
 market thus collapses into a pooling equilibrium at the corner solution
 \(R^* = 0\): increasing modularity raises manufacturing cost without
 yielding any compensating price premium---a lemons-type information
 problem (Akerlof, 1970).
 
-To state the welfare comparison precisely, let the social planner set
+To state the welfare comparison precisely, evaluate utilitarian social
+welfare under the unconstrained benchmark \(\lambda_0 = 1\) (where
+period-0 price transfers \(P_0\) cancel identically between consumers
+and the producer).\footnote{When upfront liquidity constraints bind
+  (\(\lambda_0 > 1\)), summing consumer utility (\(-\lambda_0 P_0\)) and
+  producer revenue (\(+P_0\)) leaves an additional liquidity-distortion
+  transfer wedge \((1 - \lambda_0)P_0(R) < 0\) that varies with \(R\);
+  evaluating equation (5\ensuremath{\prime}) at \(\lambda_0 = 1\)
+  isolates real resource costs.} Let the social planner set
 \(\Omega = \zeta = 0\) (eliminating deadweight barrier expenditure,
 \(K(0,0) = 0\)), choose socially optimal official-repair effort
 \(e^{\text{opt}} \in \arg\min_{e\in[0,1]}[c_{\text{rep}}(e) + \mu(e)]\),
 and maximize real net surplus rather than consumer--producer transfers:
 \[
 W(R) = \mathbb{E}_k\left[v(1+\delta) - \delta\pi\,C_k^{\text{social}}(R,k)\right]
-- c_q(R),\quad\quad(5')
+- c_{\text{mfg}} - c_q(R),\quad\quad(5')
 \]
 where
 \[
@@ -752,9 +776,9 @@ c_{\text{mfg}} + S + D_{\text{env}}
 \]
 with \(D_{\text{env}} > 0\) denoting the \emph{incremental}
 environmental externality of premature replacement net of repair's
-resource and emissions footprint. Consumer prices
-\(P_R, P_{\text{new}}\) therefore cancel from \(W(R)\) and do not enter
-the real-resource objective. The incremental externality
+resource and emissions footprint. Under \(\lambda_0 = 1\), consumer
+prices \(P_0, P_R, P_{\text{new}}\) cancel identically from \(W(R)\) and
+do not enter the real-resource objective. The incremental externality
 \(D_{\text{env}}\) makes replacement strictly less attractive socially
 and enlarges the welfare gap between the unregulated equilibrium and an
 \(R^{\text{opt}} > 0\) planner solution. No strict concavity of \(W\) is
@@ -763,11 +787,11 @@ required: existence follows from continuity on compact \([0,1]\).
 In the realized unregulated equilibrium (with \(R^* = 0\), minimal
 effort \(e^* = 0\), equilibrium barriers \((\Omega^*,\zeta^*)\), and
 private restoration choices that ignore \(D_{\text{env}}\)), realized
-social welfare is
+social welfare under \(\lambda_0 = 1\) is
 \[
 W^{\text{eq}}
 = \mathbb{E}_k\left[v(1+\delta) - \delta\pi\,C_k^{\text{eq}}(k)\right]
-- c_q(0) - K(\Omega^*,\zeta^*)
+- c_{\text{mfg}} - c_q(0) - K(\Omega^*,\zeta^*)
 \leq W(0) - K(\Omega^*,\zeta^*),
 \]
 where \(C_k^{\text{eq}}(k)\) is the social resource cost of consumer
@@ -794,7 +818,8 @@ therefore measured relative to \(W^{\text{eq}}\):
 Weierstrass; neither uniqueness nor \(R^{\text{opt}} > 0\) is implied
 without an additional condition.}
 
-\emph{(iii) (Deadweight loss.) Realized deadweight loss satisfies
+\emph{(iii) (Deadweight loss.) Under the unconstrained real-resource
+benchmark \(\lambda_0 = 1\), realized deadweight loss satisfies
 \(\mathrm{DWL} = W(R^{\text{opt}}) - W^{\text{eq}} \geq [W(R^{\text{opt}}) - W(0)] + K(\Omega^*,\zeta^*)\).
 If there exists \(R' \in (0,1]\) such that \(W(R') > W(0)\), then every
 selected planner optimum is strictly positive and
@@ -811,14 +836,21 @@ excessive replacement.}
 full enclosure, observability (\(\theta > 0\)) alone cannot induce
 \(R^* > 0\) because the marginal buyer \(k_{\min}\) pays
 \(P_{\text{new}} + S\) regardless of \(R\), leaving \(P_0'(R) = 0\)
-even at \(\theta = 1\). In a non-enclosed aftermarket where
-\(P_0'(R) > 0\), the rational-expectations equilibrium condition
-\(H(R^*,\theta) \equiv \theta P_0'(R^*) - c_q'(R^*) + \partial\tilde{\Pi}_{AF}^*(R^*)/\partial R = 0\)
-admits an interior solution \(R^*(\theta) > 0\) whenever the marginal
-signaling premium \(\theta P_0'(R)\) exceeds the sum of marginal
-modularity cost and marginal aftermarket-rent erosion; under the local
-stability condition \(\partial H/\partial R^* < 0\), the Implicit
-Function Theorem yields \(dR^*/d\theta = -P_0'(R^*)/(\partial H/\partial R^*) > 0\).}
+even at \(\theta = 1\). In a non-enclosed aftermarket satisfying the
+maintained condition \(P_0'(R) > 0\) (i.e., open-market competition or
+equilibrium pricing lowers the marginal buyer's expected period-1 repair
+cost, \(dP_R^{\text{open}}(R)/dR < 0\)), suppose \(\tilde{\Pi}_{AF}^*\)
+is locally \(C^1\) near an interior rational-expectations equilibrium
+\(R^*(\theta) \in (0,1)\) solving
+\(H(R^*,\theta) \equiv \theta P_0'(R^*) - c_q'(R^*) + \partial\tilde{\Pi}_{AF}^*(R^*)/\partial R = 0\),
+and maintain both the firm's individual second-order condition at fixed
+\(E[R]\),
+\(\theta^2 P_0''(R^*) - c_q''(R^*) + \partial^2\tilde{\Pi}_{AF}^*(R^*)/\partial R^2 < 0\),
+and the distinct rational-expectations equilibrium regularity/stability
+condition along \(E[R] = R^*\),
+\(\partial H/\partial R^* = \theta P_0''(R^*) - c_q''(R^*) + \partial^2\tilde{\Pi}_{AF}^*(R^*)/\partial R^2 < 0\).
+Then the Implicit Function Theorem yields
+\(dR^*/d\theta = -P_0'(R^*)/(\partial H/\partial R^*) > 0\).}
 (Proof: Appendix A.2.)
 
 The monopoly benchmark is deliberately stark: the interior-solution
@@ -887,7 +919,13 @@ instead asks about a certified high-repairability product under
 warm-glow term is written as \(\alpha_i\mathbf{1}\{a\in\{OEM,DIY\}\}\)
 in utility (1). Its effect on the sealed-to-full-repair premium depends
 on which restoration action minimizes adjusted cost in each regime, as
-shown in Proposition 3.
+shown in Proposition 3.\footnote{Entering \(\alpha_i\) solely on
+  period-1 repair acts isolates \emph{repair-contingent} warm glow,
+  which cancels whenever repair is optimal in both regimes. An
+  alternative \emph{purchase-stage} warm glow \(\alpha_{0,i} R\)
+  enjoyed directly at \(t = 0\) upon buying a certified repairable
+  device would instead add \(+\alpha_{0,i}/\lambda_0 > 0\) directly to
+  \(WTP_i\) regardless of period-1 restoration choices.}
 
 \textbf{Proposition 3 (compression and comparative statics of the WTP
 premium).} \emph{In the purely pecuniary benchmark} \(\alpha_i = 0\),
@@ -1065,7 +1103,8 @@ respectively. Age 55+ comprises 49 respondents aged 55--64 (23.8\%) and
 18 aged 65+ (8.7\%); in ISTAT (2025) demographics, adults aged 65+
 account for roughly 29\% of the Italian adult population, so this group
 is acutely under-represented. Raking A in Table 6 uses the three-band
-adult margins shown above. Age-band shares are rounded independently and
+adult margins shown above, while Raking C disaggregates the 55+ ISTAT
+margin into 55--64 (15.5\%) and 65+ (29.0\%). Age-band shares are rounded independently and
 may not sum to exactly 100\%. Gender includes 2 non-binary and 1
 undisclosed respondent. Educational attainment was not collected by the
 survey, so no education benchmark can be reported; occupational shares
@@ -1078,8 +1117,10 @@ the 18--34 band (35.0\% vs. 20.9\%) and under-represents respondents
 aged 55 and over (32.5\% vs. 44.5\%), driven entirely by the acute
 deficit among adults aged 65+ (8.7\%, \(n = 18\)). Because age is
 negatively associated with the stated premium (Section 4.2), age
-calibration lowers the one-part Weibull mean from €39.45 to €38.75 and
-the single-index spike mean from €36.13 to €35.57 (Section 4.4.1).
+calibration lowers the one-part Weibull mean from €39.45 to €38.75 under
+three-band Raking A (and €37.94 under four-band Raking C) and the
+single-index spike mean from €36.13 to €35.57 (and €34.73 under Raking
+C; Section 4.4.1).
 Raking strengthens repairability importance and price sensitivity, while
 the Model 1 technical-skill association attenuates from p = 0.021 to
 p = 0.085 and repair-score importance attenuates from p = 0.028 to
@@ -1147,15 +1188,20 @@ framing, cheap-talk reminders, protest-zero debriefing questions, a
 specific product category in Item 1, or an operational definition of
 ``Highly Repairable'' (Appendix C). The payment-card classes are €0, up
 to €25, up to €50, up to €75, and the raw top label ``fino a 100 euro o
-più (più del 25\%)''. The gap between €75 and €100 means the instrument
-does not assign every positive WTP value to a response class. The
-baseline coding re-interprets the top class as beginning at €75 to form
-an exhaustive partition (\texttt{rc75}); this is not the literal
-questionnaire wording. Table 4 and Appendix Tables B2 and B2b pair this
-baseline with the exhaustive gap-merged partition (\texttt{gap100}),
-nonparametric Turnbull (1976) lower bounds, and alternative
-positive-support AFT distributions (Weibull, Gamma, Log-normal, and
-Log-logistic).
+più (più del 25\%)''. That verbatim top label is internally
+contradictory both verbally (``fino a 100'' [up to €100] versus ``o
+più'' [or more]) and numerically (€100 is 20\% of €500, whereas ``more
+than 25\%'' corresponds to more than €125), while the gap between €75
+and €100 means the instrument does not assign every positive WTP value
+unambiguously to a response class. Consequently, \emph{neither}
+exhaustive partition literally captures every respondent's reading:
+recoding the top class as starting at €75 (\texttt{rc75}) departs from
+the €100 wording, whereas merging \((75,100]\) into the ``up to €75''
+class (\texttt{gap100}) misclassifies a respondent with €85 WTP who
+selected the top label reading ``fino a 100''. Table 4 and Appendix
+Tables B2 and B2b pair both exhaustive partitions with nonparametric
+Turnbull (1976) lower bounds and four positive-support AFT distributions
+(Weibull, Gamma, Log-normal, and Log-logistic).
 
 The preferred zero-inflated specification is a constrained
 single-index Weibull hurdle/spike model inspired by Kriström (1997),
@@ -1349,28 +1395,62 @@ Section 2.1, footnote 1). Cross-checking Item 2 against Item 1 confirms
 a modest positive rank correlation (Spearman \(\rho = 0.265\),
 \(p < 0.001\)), and an ordinal logit on Item 2 using the Table 3
 covariates recovers negative associations with upfront price sensitivity
-(\(b = -0.351\), \(p = 0.019\)) and age (\(b = -0.287\), \(p = 0.003\);
-Table B15). The separate upfront premium card (Item 1) has an unassigned
+(\(b = -0.351\), \(p = 0.019\)) and age (\(b = -0.287\), \(p = 0.003\)),
+alongside three notable contrasts with Item 1: ecological belief turns
+marginally positive (\(b = 0.277\), \(p = 0.061\), OR = 1.32, larger
+than repairability importance)---consistent with Proposition 3's
+repair-contingent warm glow on an explicit repair-versus-replace
+decision---whereas repairability importance attenuates to
+non-significance (\(b = 0.269\), \(p = 0.120\)) and repair-score
+importance vanishes completely (\(b = -0.020\), \(p = 0.886\); Table
+B15). The separate upfront premium card (Item 1) has an unassigned
 €75--€100 gap and a top label whose parenthetical says ``more than
-25\%'' even though €100/€500 is 20\% (Section 4.4.2 and Appendix C). The data further reveal an information paradox characteristic of credence
-attributes (prediction P2): 68.0\% declare a low capacity to evaluate
-repairability autonomously, yet 68.4\% attach high importance to a
-certified repairability score at purchase, 42.7\% exhibit both, and the
-two scales are only weakly correlated (Spearman \ensuremath{\rho} = 0.170, p = 0.014).
-Consumers demand an institutional signal precisely because they cannot
-generate the information themselves (Dulleck \& Kerschbamer, 2006).
+25\%'' even though €100/€500 is 20\% (Section 4.4.2 and Appendix C).
+
+The supplementary items documented in Appendix B (Table B9) and
+Appendix C reinforce these demand-side patterns. Before deciding whether
+to repair or replace a failed device (Item 20), respondents primarily
+seek the estimated repair cost (82.5\%) and the estimated remaining
+useful lifespan after repair (54.9\%), ahead of new-device upgrade
+options (37.4\%), repair turnaround time (27.7\%), and original-parts
+availability (20.9\%). Respondents overwhelmingly agree that battery
+health should be easily viewable and user-replaceable (Item 23: mean
+4.40/5; 89.3\% agree or strongly agree) and that spare-part cost and
+availability are major obstacles (Item 22: mean 3.80/5; 71.4\% agree).
+Two further items speak directly to current legislation: respondents
+place substantial value on a one-year professional repair warranty
+(Item 24: mean 3.48/5; 51.9\% rating 4 or 5), while expressing a
+moderate preference for original spare parts (Item 21: mean 3.13/5;
+38.8\% rating 4 or 5).
+
+The data further document a nuanced information gap around credence
+attributes (prediction P2): 68.0\% (\(n = 140\)) declare a low capacity
+to evaluate repairability autonomously, 68.4\% (\(n = 141\)) attach high
+importance to a certified repairability score at purchase, and 42.7\%
+(\(n = 88\)) exhibit both---slightly \emph{below} the 46.5\% expected
+under statistical independence (\(0.680 \times 0.684\)). Because the two
+scales are positively correlated (Spearman \(\rho = +0.170\),
+\(p = 0.014\)), high score demand is 62.9\% (\(88/140\)) among
+low-evaluation-capacity respondents and rises to 80.3\% (\(53/66\))
+among medium- and high-evaluation-capacity respondents. Thus, while
+demand for third-party certification is substantial in absolute terms
+among consumers who struggle to assess repairability (nearly
+two-thirds), at the individual level score demand is positively rather
+than negatively associated with perceived evaluation capacity---suggesting
+that labeling instruments may engage informed buyers even more strongly
+than uninformed ones (Dulleck \& Kerschbamer, 2006).
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{../../output/figures/fig1_wtp_and_barriers.png}
-\caption{Repair barriers and stated upfront premiums. WTP means use the Jensen-corrected sample averages from Table 4; payment-card classes retain the questionnaire's open top label.}
+\caption{Repair barriers and stated upfront premiums. Panel B displays nonparametric Turnbull (1976) lower bounds alongside Jensen-corrected Weibull one-part and single-index spike sample averages under both \texttt{rc75} and \texttt{gap100} partitions (Tables 4 and B2b); under \texttt{gap100}, the heavier-tailed Log-logistic spike model yields an upper parametric mean of €47.2. Payment-card classes retain the questionnaire's open top label.}
 \label{fig:barriers-wtp}
 \end{figure}
+\FloatBarrier
 
 \subsection{4.2 Correlates of Willingness to
 Pay}\label{correlates-of-willingness-to-pay}
 
-\FloatBarrier
 \textbf{Table 3.} \emph{Ordinal logit on the WTP premium for certified repairability (N = 206)}
 
 {\def\LTcaptype{none} % do not increment counter
@@ -1437,12 +1517,15 @@ Ecological belief is also not significant in the full model (p = 0.392).
 
 The nested ordinal models sharpen the interpretation while warranting
 caution against over-interpreting the null as disproof of warm glow
-\(\alpha_i\). Ecological belief is marginally associated with the
-outcome in Specs 1 and 2 (p = 0.069 and 0.076), when only
-socio-demographics/occupation and then price sensitivity/skill are
-controlled. Its coefficient becomes null in Spec 3 (p = 0.361) when
-durability and obsolescence beliefs enter, before repairability and
-score importance are added; in Spec 4, p = 0.225 (Table B7). Although
+\(\alpha_i\). Passing explicitly through the Table 3 baseline (Spec 4,
+\(\text{LL} = -292.567\)) before adding occupational controls in Spec 5
+(Table B5, \(\text{LL} = -289.198\)), ecological belief is marginally
+positive in Specs 1 and 2 (\(b = 0.213\), p = 0.094 with age and female;
+\(b = 0.215\), p = 0.097 adding price sensitivity and technical skill),
+drops sharply to null in Spec 3 (\(b = 0.098\), p = 0.484) when
+durability and obsolescence beliefs enter, and remains non-significant
+in Spec 4 (\(b = 0.122\), p = 0.392) and Spec 5 (\(b = 0.177\),
+p = 0.225; Table B7). Although
 the full Pearson and Spearman matrices show modest pairwise correlations
 and a maximum VIF of 2.15 (Table B6), three caveats temper any strong
 claim against warm glow: (i) Item 13 (\emph{``Riparare è quasi sempre la
@@ -1454,9 +1537,16 @@ in Spec 3 risks bad-control attenuation if environmental concern shapes
 those beliefs; and (iii) Proposition 3 shows that
 \(\partial WTP_i/\partial\alpha_i = 0\) whenever repair is already
 optimal in both regimes, so a null slope on ecological belief is also
-theoretically consistent with \(\alpha_i > 0\). As Congiu et al. (2025)
-argue, interventions aimed solely at environmental consciousness may be
-ineffective when barriers are informational or cognitive.
+theoretically consistent with \(\alpha_i > 0\). Indeed, on the cleaner
+ex-post repair decision of Item 2 (Table B15), ecological belief turns
+marginally positive (\(b = 0.277\), p = 0.061, OR = 1.32) while
+repairability importance attenuates (\(b = 0.269\), p = 0.120) and
+repair-score importance vanishes (\(b = -0.020\), p = 0.886)---a
+contrast consistent with Proposition 3's repair-contingent warm glow
+acting directly on an explicit repair-versus-replace margin. As Congiu
+et al. (2025) argue, interventions aimed solely at environmental
+consciousness may be ineffective when barriers are informational or
+cognitive.
 
 A critical measurement caveat also applies to upfront price sensitivity.
 Item 1's €0 response option reads \emph{``Nulla, il prezzo di acquisto è
@@ -1465,12 +1555,23 @@ while Item 10 asks how important \emph{``Prezzo di acquisto''} [Purchase
 price] is at purchase (Appendix C). This semantic overlap mechanically
 inflates the participation-margin association with price sensitivity
 and conflates genuine zero valuation, protest zeros, or small positive
-WTP with purchase-price priority. Two independent cross-checks show,
-however, that upfront budget constraints are not solely a wording
-artifact: in Item 2 (whose €0 option contains no price-priority phrasing;
-Table B15), price sensitivity remains strongly negative (\(b = -0.351\),
-\(p = 0.019\)), and in Table B5 unemployment carries a large negative
-association with Item 1 (\(b = -1.286\), \(p = 0.049\)).
+WTP with purchase-price priority. Crucially, once the tautological €0
+option is excluded, price sensitivity is completely null on positive
+amounts (\(b = -0.044\), SE = 0.055, p = 0.427; Table 4, col. 4), and
+even in the preferred single-index spike model (which retains the €0
+category), the 95\% bootstrap CI for its total euro AME crosses zero
+(\(-\)€4.32, 95\% CI \([-\text{€}9.50, +\text{€}0.17]\); Table B13).
+Two independent cross-checks show, however, that upfront budget
+constraints are not solely a wording artifact: in Item 2 (whose €0
+option contains no price-priority phrasing; Table B15), price
+sensitivity remains strongly negative (\(b = -0.351\), \(p = 0.019\)),
+and in Table B5 unemployment carries a large negative association with
+Item 1 (\(b = -1.286\), \(p = 0.049\)). Yet the clean Item 2 regression
+must be read symmetrically: while it corroborates negative slopes on
+price sensitivity and age (\(b = -0.287\), \(p = 0.003\)), it also shows
+attenuated repairability importance (\(p = 0.120\)), null score
+importance (\(p = 0.886\)), and marginally positive ecological belief
+(\(p = 0.061\)).
 
 \begin{figure}[htbp]
 \centering
@@ -1540,35 +1641,47 @@ parameters); the single-index restriction is not rejected (LR
 \(\chi^2(8)=6.80\), p = 0.559), though this 8-df test has limited power
 with only 45 zero responses. All 95\% CIs use 2,000 Park--Miller
 bootstrap resamples (seed 42). Distributional and nonparametric Turnbull
-checks appear in Table B2b. *** p \textless{} 0.01; ** p \textless{}
+checks appear in Table B2b (notably, under \texttt{gap100}, Weibull has
+the weakest fit among the four AFT families, whereas heavier-tailed
+Log-logistic and Log-normal improve AIC by 4.6--5.6 points and raise the
+spike mean up to €47.16). *** p \textless{} 0.01; ** p \textless{}
 0.05; * p \textless{} 0.10.\par}
 
 The Jensen-corrected sample-average one-part Weibull mean is €39.45
 (95\% bootstrap CI: €34.47--€45.41); the single-index spike mean is
 €36.13 (95\% CI: €31.38--€41.43), and the two-part mean is €36.22 under
 baseline \texttt{rc75}. Under the exhaustive gap-merged partition
-\texttt{gap100}, the corresponding means rise by roughly €6.5 to €46.16
-(95\% CI: €38.60--€56.20) for the one-part Weibull, €42.66 (95\% CI:
-€35.60--€51.25) for the single-index spike, and €42.81 for the two-part
-model. Distribution-free Turnbull (1976) lower-bound means are €24.64
-(SE €1.79) under \texttt{rc75} and €27.79 (SE €2.25) under
-\texttt{gap100}; across four positive-support AFT families (Weibull,
-Gamma, Log-normal, Log-logistic), single-index spike means span
-€36.13--€39.62 under \texttt{rc75} and €42.66--€47.16 under
-\texttt{gap100} (Appendix B, Table B2b). All parametric means average
+\texttt{gap100}, the corresponding Weibull means rise by roughly €6.5 to
+€46.16 (95\% CI: €38.60--€56.20) for the one-part model, €42.66 (95\%
+CI: €35.60--€51.25) for the single-index spike, and €42.81 for the
+two-part model. Crucially, distributional fit reverses across partitions
+(Appendix B, Table B2b): under \texttt{gap100} (Panel B), Weibull has
+the \emph{worst} fit among all four AFT families (\(\text{LL} = -300.094\),
+\(\text{AIC} = 626.2\), spike mean €42.66), whereas heavier-tailed
+Log-logistic (\(\text{LL} = -297.303\), \(\text{AIC} = 620.6\), €47.16)
+and Log-normal (\(\text{LL} = -297.780\), \(\text{AIC} = 621.6\),
+€44.54) improve AIC by 4.6--5.6 points. Taken together across both
+exhaustive partitions (\texttt{rc75}/\texttt{gap100}) and all four
+positive-support AFT families, single-index spike means span
+€36.13--€47.16 alongside distribution-free Turnbull (1976) lower bounds
+of €24.64 (SE €1.79) under \texttt{rc75} and €27.79 (SE €2.25) under
+\texttt{gap100}. All parametric means average
 individual predicted expectations rather than evaluating the nonlinear
 expectation at mean covariates (which understated the \texttt{rc75}
 one-part and spike means at €36.49 and €34.74).
 
 The spike model's total Average Marginal Effects combine extensive and
-intensive margins (Appendix B, Table B13). In euros, repairability
-importance is +€7.95 (bootstrap SE €2.79; 95\% percentile CI
-€2.42--€13.73), age class \(-\)€4.42 (SE €1.59; \(-\)€7.79 to
-\(-\)€1.40), price sensitivity \(-\)€4.32 (SE €2.47; \(-\)€9.50 to
-€0.17), obsolescence belief +€4.03 (SE €2.32), female +€4.04 (SE €4.99),
-score importance +€3.75 (SE €2.22), durability importance +€3.04 (SE
-€3.07), ecological belief +€1.94 (SE €2.35), and technical skill +€1.86
-(SE €0.89; €0.13--€3.63).
+intensive margins (Appendix B, Table B13). Only \emph{three} regressors
+have 95\% bootstrap percentile intervals that exclude zero:
+repairability importance (+€7.95; bootstrap SE €2.79; 95\% CI
+€2.42--€13.73), age class (\(-\)€4.42; SE €1.59; \(-\)€7.79 to
+\(-\)€1.40), and technical skill (+€1.86; SE €0.89; €0.13--€3.63). Even
+in this single-index specification (which retains the tautological €0
+category), the 95\% CI for price sensitivity crosses zero (\(-\)€4.32;
+SE €2.47; \(-\)€9.50 to +€0.17), as do the remaining five covariates:
+obsolescence belief (+€4.03, SE €2.32), female (+€4.04, SE €4.99), score
+importance (+€3.75, SE €2.22), durability importance (+€3.04, SE €3.07),
+and ecological belief (+€1.94, SE €2.35).
 
 The one-part Weibull cannot represent the 45 zero-premium answers as a
 point mass and folds them into \((0,25]\), rendering its log-likelihood
@@ -1591,6 +1704,7 @@ the €500 device price and is not a revealed-preference estimate;
 hypothetical bias may inflate stated WTP (List \& Gallet, 2001), while
 unidentified protest zeros may depress it (Section 6).
 
+\clearpage
 \subsection{4.3 Capabilities versus Ideology in Autonomous
 Repair}\label{capabilities-versus-ideology-in-autonomous-repair}
 
@@ -1662,11 +1776,20 @@ sensitivity (p = 0.569), and self-assessed evaluation capacity
 knowing that the market is opaque is not the same as knowing how to open
 a device. Demand for a repairability score is positively associated with
 DIY attempts (OR = 1.64, p = 0.021; though it attenuates to p = 0.124
-under population weighting), likely reflecting prior orientation toward
-repair (Section 4.4.5). This capability stratification matches
-prediction P4 and is consistent with the literature on repair practices
-(Jaeger-Erben et al., 2021; Sabbaghi et al., 2016; Svensson-Hoglund et
-al., 2023). Both reverse causality and questionnaire wording overlap
+under three-band population weighting and p = 0.457 under four-band
+weighting), likely reflecting prior orientation toward
+repair (Section 4.4.5). Gender exhibits complete mediation through
+self-assessed technical skill: although men report a 29.0-percentage-point
+higher raw DIY attempt rate than women (57.5\%, \(46/80\), versus
+28.5\%, \(35/123\)), they also report substantially higher self-assessed
+technical skill (mean 5.09 versus 2.76; Pearson \(r = -0.442\), Table
+B6), leaving the conditional female coefficient entirely null
+(\(b = -0.111\), p = 0.796)---a pattern consistent with both
+capability stratification and the well-documented gender gap in
+self-assessed technical confidence. This capability stratification
+matches prediction P4 and is consistent with the literature on repair
+practices (Jaeger-Erben et al., 2021; Sabbaghi et al., 2016;
+Svensson-Hoglund et al., 2023). Both reverse causality and questionnaire wording overlap
 qualify this magnitude: Item 11 explicitly cites replacing a battery or
 screen as examples of repair comfort, mirroring the retrospective
 part-replacement actions asked in Item 3 (Section 4.5).
@@ -1694,6 +1817,7 @@ estimates likewise show positive skill associations for unsuccessful
 attempts (b = 0.385, p = 0.003) and successful attempts (b = 0.717, p
 \textless{} 0.001) relative to never attempting (Appendix B, Table B8).
 
+\clearpage
 \subsection{4.4 Robustness, Falsification, and Sensitivity
 Analyses}\label{robustness-falsification-and-sensitivity-analyses}
 
@@ -1701,69 +1825,74 @@ Analyses}\label{robustness-falsification-and-sensitivity-analyses}
 composition}\label{post-stratification-weighting-and-sample-composition}
 
 \textbf{Table 6.} \emph{Key estimates under post-stratification raking
-(gender \ensuremath{\times} age bands)}
+(gender \ensuremath{\times} 3-band and 4-band age margins)}
 
 {\def\LTcaptype{none} % do not increment counter
-\small\setlength{\tabcolsep}{3.5pt}
+\scriptsize\renewcommand{\arraystretch}{0.92}\setlength{\tabcolsep}{2.5pt}
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.41}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.19}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.20}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.20}}@{}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.34}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.165}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.165}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.165}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.165}}@{}}
 \toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Quantity
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Unweighted
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Raking A (ISTAT)
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Raking B (alt.)
-\end{minipage} \\
+Quantity & Unweighted & Raking A (3-band) & Raking B (alt.) & Raking C (4-band) \\
 \midrule\noalign{}
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-M1: repairability importance (b; p) & 0.446; 0.004 & 0.516; 0.002 &
-0.517; 0.001 \\
-M1: price sensitivity (b; p) & $-0.373$; 0.010 & $-0.446$; 0.002 & $-0.445$;
-0.002 \\
-M1: age class (b; p) & $-0.322$; 0.001 & $-0.262$; 0.008 & $-0.271$; 0.006 \\
-M1: technical skill (p) & 0.021 & 0.085 & 0.065 \\
-M1: repair-score importance (b; p) & 0.299; 0.028 & 0.228; 0.138 & 0.241; 0.111 \\
-M2: technical skill (OR; p) & 1.83; \textless0.001 & 1.78;
-\textless0.001 & 1.79; \textless0.001 \\
-M2: IT sector (OR; p) & 2.01; 0.185 & 3.35; 0.020 & 3.21; 0.022 \\
-M2: obsolescence belief (OR; p) & 1.08; 0.707 & 1.19; 0.458 & 1.18;
-0.467 \\
-M2: age class (OR; p) & 0.99; 0.959 & 1.06; 0.705 & 1.06; 0.701 \\
-Cost as primary repair barrier & 80.1\% & 81.1\% & 80.9\% \\
-Mean stated WTP, Weibull (€) & 39.45 & 38.75 & 38.97 \\
-Mean stated WTP, Spike single-index (€) & 36.13 & 35.57 & 35.77 \\
-Age-calibration weight sum, non-binary/undisclosed & --- & 2.997 & 2.998 \\
+M1: repairability imp. (b; p) & 0.446; 0.004 & 0.516; 0.002 & 0.517; 0.001 & 0.360; 0.048 \\
+M1: price sensitivity (b; p) & $-0.373$; 0.010 & $-0.446$; 0.002 & $-0.445$; 0.002 & $-0.558$; \textless0.001 \\
+M1: age class (b; p) & $-0.322$; 0.001 & $-0.262$; 0.008 & $-0.271$; 0.006 & $-0.279$; 0.016 \\
+M1: technical skill (p) & 0.021 & 0.085 & 0.065 & 0.413 \\
+M1: repair-score imp. (b; p) & 0.299; 0.028 & 0.228; 0.138 & 0.241; 0.111 & 0.355; 0.025 \\
+M2: technical skill (OR; p) & 1.83; \textless0.001 & 1.78; \textless0.001 & 1.79; \textless0.001 & 1.73; \textless0.001 \\
+M2: IT sector (OR; p) & 2.01; 0.185 & 3.35; 0.020 & 3.21; 0.022 & 4.03; 0.013 \\
+M2: obsolescence belief (OR; p) & 1.08; 0.707 & 1.19; 0.458 & 1.18; 0.467 & 1.48; 0.127 \\
+M2: age class (OR; p) & 0.99; 0.959 & 1.06; 0.705 & 1.06; 0.701 & 1.10; 0.576 \\
+Cost as primary repair barrier & 80.1\% & 81.1\% & 80.9\% & 78.4\% \\
+Mean stated WTP, Weibull (€) & 39.45 & 38.75 & 38.97 & 37.94 \\
+Mean stated WTP, Spike (€) & 36.13 & 35.57 & 35.77 & 34.73 \\
+Kish design effect (max weight) & 1.000 (1.00) & 1.192 (1.99) & 1.158 (1.88) & 1.639 (4.28) \\
+Weight sum, non-binary/undisc. & --- & 2.997 & 2.998 & 2.998 \\
 \end{longtable}
 }
 
-Note. Raking A calibrates gender (51.7\% female) and age bands (18--34:
-20.9\%; 35--54: 34.6\%; 55+: 44.5\%) to ISTAT (2025) adult-population
-margins; Raking B uses an alternative margin set (51/49; 23/35/42).
-All 206 adults are calibrated on age; the three non-binary/undisclosed
-respondents are excluded only from the gender margin and retain
-age-calibrated weights. Weighted pseudo-maximum-likelihood estimates
-use sandwich standard errors.
+{\footnotesize
+\emph{Note.} Raking A calibrates gender (51.7\% female) and three adult
+age bands (18--34: 20.9\%; 35--54: 34.6\%; 55+: 44.5\%) to ISTAT (2025)
+benchmarks; Raking B uses alternative three-band margins (51/49;
+23/35/42); Raking C disaggregates the 55+ ISTAT margin into four adult
+bands (18--34: 20.9\%; 35--54: 34.6\%; 55--64: 15.5\%; 65+: 29.0\%;
+gender 51.7\% female). All 206 adults are calibrated on age; the three
+non-binary/undisclosed respondents are excluded only from the gender
+margin and retain age-calibrated weights. Weighted pseudo-ML estimates
+use sandwich standard errors.\par}
 
-Weighting preserves the signs of the key relationships but not every
-coefficient's precision. Repairability importance and price sensitivity
-strengthen in Model 1, whereas its technical-skill association
-attenuates from p = 0.021 to p = 0.085 and repair-score importance
-attenuates from b = 0.299 (p = 0.028) to b = 0.228 (p = 0.138; Raking B
-p = 0.111). In Model 2, the IT-sector association strengthens from
-OR = 2.01 (p = 0.185) to OR = 3.35 (p = 0.020); technical skill remains
-strongly positive. The one-part Weibull mean declines from €39.45 to
-€38.75 and the preferred single-index spike mean from €36.13 to €35.57
-(€35.77 under Raking B). The three non-binary/undisclosed adults receive
-age-calibration weight (summing to 2.997 under Raking A) despite being
-excluded from gender-margin calibration. This is a demographic
+Weighting preserves the signs of the key relationships but exposes
+sensitivity in both precision and age-composition weighting. Under
+three-band Raking A, repairability importance and price sensitivity
+strengthen in Model 1, whereas technical skill loses 5\% significance
+(attenuating from p = 0.021 to p = 0.085) and repair-score importance
+loses significance in both models (Model 1: b = 0.228, p = 0.138, and
+Raking B p = 0.111; Model 2: p = 0.124). Because three-band Raking A
+pools ages 55--64 (already over-represented at 23.8\%) with ages 65+
+(acutely under-represented at 8.7\%, \(n = 18\)), Raking C disaggregates
+the 55+ ISTAT margin into 55--64 (15.5\%) and 65+ (29.0\%). Avoiding
+over-weighting of the 55--64 cohort pulls baseline \texttt{rc75} mean
+WTP lower still---to €37.94 (one-part Weibull) and €34.73 (single-index
+spike)---while sharply increasing weight dispersion (Kish design effect
+1.639 and maximum weight 4.28, versus 1.192 and 1.99 under Raking A)
+owing to the small \(n = 18\) elderly cell; under Raking C, Model 1
+technical skill becomes null (p = 0.413) and repairability importance
+attenuates to marginal 5\% significance (b = 0.360, p = 0.048), while
+Model 1 score importance recovers significance (p = 0.025) and Model 2
+score importance attenuates to p = 0.457. In Model 2, technical skill
+remains strongly positive across all three schemes (OR = 1.73--1.79, p
+\textless{} 0.001) and the IT-sector association strengthens
+(OR = 3.21--4.03, p \(\leq\) 0.022). The three non-binary/undisclosed
+adults receive age-calibration weight (summing to 2.997--2.998) despite
+being excluded from gender-margin calibration. This is a demographic
 sensitivity analysis, not a correction for convenience-sample selection
 (Bethlehem, 2010; Solon et al., 2015). As a sample-boundary check,
 re-including the seven excluded under-18 respondents (N = 213) preserves
@@ -1784,16 +1913,20 @@ is positive at all thresholds and significant for the upper two
 dichotomizations (Appendix B, Table B1).
 
 Tables B2 and B2b make both the card gap's likelihood implications and
-distributional sensitivity explicit. The baseline right-censoring at €75
-(\texttt{rc75}) is exhaustive only after recoding the top response as
-starting at €75; the literal response categories leave €75--€100
-unassigned. Right-censoring at €100, €125, or €150 and the bounded
-intervals in Table B2 are improper because they leave part of the
-positive support unassigned. The separate partition (\texttt{gap100})
-that merges the €75--€100 gap into the preceding interval and uses
-\([100,\infty)\) euros as the top class is exhaustive; its one-part
-Weibull mean is €46.16, its single-index spike mean is €42.66 (95\% CI:
-€35.60--€51.25), and its two-part mean is €42.81 (Table 4). Table B2b
+distributional sensitivity explicit. Because the verbatim top label
+(``fino a 100 euro o più (più del 25\%)'') is internally contradictory
+both verbally (``fino a 100'' versus ``o più'') and numerically (€100 =
+20\% versus ``more than 25\%'' = above €125), \emph{neither} exhaustive
+partition literally captures every respondent's reading: baseline
+right-censoring at €75 (\texttt{rc75}) requires recoding the top class
+as starting at €75, whereas the exhaustive gap-merged partition
+(\texttt{gap100}) absorbs \((75,100]\) into the ``up to €75'' class
+(even though a respondent with €85 WTP could have chosen the top label
+reading ``fino a 100''). Right-censoring at €100, €125, or €150 and the
+bounded intervals in Table B2 are improper because they leave part of
+the positive support unassigned. Under \texttt{gap100}, the one-part
+Weibull mean is €46.16, the single-index spike mean is €42.66 (95\% CI:
+€35.60--€51.25), and the two-part mean is €42.81 (Table 4). Table B2b
 further reports distribution-free Turnbull (1976) lower-bound means
 (€24.64, SE €1.79 under \texttt{rc75}; €27.79, SE €2.25 under
 \texttt{gap100}) and compares Weibull, Gamma, Log-normal, and
@@ -1801,9 +1934,13 @@ Log-logistic AFT specifications across one-part, single-index spike, and
 two-part families. Under \texttt{rc75}, Gamma (\(\text{LL} = -292.557\),
 mean €36.68) matches Weibull (\(-292.573\), €36.13), while heavier-tailed
 Log-normal (€37.76) and Log-logistic (€39.62) yield modestly higher
-means; under \texttt{gap100}, spike means range from €42.66 (Weibull) to
-€47.16 (Log-logistic). Likelihoods across different support codings are
-not directly comparable.
+means. Under \texttt{gap100}, however, Weibull has the \emph{worst} fit
+of all four families (\(\text{LL} = -300.094\), \(\text{AIC} = 626.2\),
+mean €42.66), whereas heavier-tailed Log-logistic
+(\(\text{LL} = -297.303\), \(\text{AIC} = 620.6\), €47.16) and
+Log-normal (\(\text{LL} = -297.780\), \(\text{AIC} = 621.6\), €44.54)
+improve AIC by 4.6--5.6 points. Likelihoods across different support
+codings are not directly comparable.
 
 The occupation-control specification gives repairability importance
 b = 0.547 (p \textless{} 0.001), price sensitivity b = \(-0.446\) (p =
@@ -1915,21 +2052,27 @@ bad-control attenuation; and Proposition 3 shows
 \(\partial WTP_i/\partial\alpha_i = 0\) whenever repair is optimal in
 both regimes. The nested estimates (Table B7) therefore establish only
 that generic ecological agreement adds no independent explanatory power
-in this cross-section, not that warm glow is absent.
+in Item 1, not that warm glow is absent---consistent with ecological
+belief turning marginally positive (\(b = 0.277\), p = 0.061) on Item
+2's explicit repair-versus-replace decision (Table B15).
 
 \emph{Price sensitivity and WTP.} Two distinct issues affect
 price sensitivity. First, Item 1's €0 label (\emph{``Nulla, il prezzo
 di acquisto è la cosa più importante''}) overlaps tautologically with
 Item 10 (\emph{``Prezzo di acquisto''}), mechanically inflating the
 participation-margin association and conflating protest zeros or small
-positive WTP with purchase-price priority. Second, because household
-income is unobserved, price sensitivity conflates attitudinal price
-focus with objective liquidity constraints (period-0 shadow price
-\(\lambda_0\) in equation 6). Cross-checking Item 2 (where the zero
-option has no price-priority wording; \(b = -0.351\), p = 0.019; Table
-B15) and unemployment (Table B5; \(b = -1.286\), p = 0.049) confirms
-that an upfront liquidity channel is present even outside the
-tautological €0 phrasing, though its magnitude in Table 4's
+positive WTP with purchase-price priority: once the €0 option is
+excluded, price sensitivity is completely null on positive amounts
+(\(b = -0.044\), p = 0.427; Table 4, col.\ 4), and even in the
+single-index spike model its total euro AME 95\% CI crosses zero
+(\(-\)€4.32, \([-\text{€}9.50, +\text{€}0.17]\); Table B13). Second,
+because household income is unobserved, price sensitivity conflates
+attitudinal price focus with objective liquidity constraints (period-0
+shadow price \(\lambda_0\) in equation 6). Cross-checking Item 2 (where
+the zero option has no price-priority wording; \(b = -0.351\),
+p = 0.019; Table B15) and unemployment (Table B5; \(b = -1.286\),
+p = 0.049) confirms that an upfront liquidity channel is present even
+outside the tautological €0 phrasing, though its magnitude in Table 4's
 participation equation is likely overstated.
 
 \emph{Repairability importance and WTP.} Both are stated attitudes from
@@ -1961,9 +2104,11 @@ Shielded by cryptographic and informational enclosures, the OEM has no
 incentive to compete on repair price or quality---the equilibrium
 consequence of aftermarket foreclosure combined with lemons-type quality
 opacity (Akerlof, 1970). Second, demand for repairability exists but appears
-informationally bounded: a modest, price-constrained stated premium, no
-independent role for generic ecological conviction, and a pronounced
-information paradox fit the credence-good hypothesis. If these
+informationally bounded: a modest stated premium, no independent role
+for generic ecological conviction in Item 1, and a widespread
+evaluation-capacity deficit (68.0\%) alongside substantial score demand
+fit the credence-good hypothesis---even though individual-level score
+demand rises further among more confident evaluators. If these
 associations are causal---a question requiring more credible
 identification---policy cannot rely on voluntary ethical demand: the
 mandatory EU repairability label for smartphones and tablets (Commission
@@ -2012,15 +2157,31 @@ Regulations (EU) 2023/1670 and 2023/1669---the enacted EU framework
 enters an Italian market dense in small independent repairers and
 consumer organizations already publishing repairability-oriented product
 testing, making its informational instruments immediately actionable.
-For their practical implementation, the information paradox (Section
-4.1) indicates latent demand for certification among consumers who
-cannot self-generate it, while tight monetary thresholds suggest
-price-transparency obligations on repair quotes may matter at least as
-much as labeling at purchase. As an exploratory industrial-organization
-and consumer-policy pilot, these patterns are hypotheses rather than
-established causal effects, testable through a dedicated discrete choice
-experiment and through the phased rollout of repair obligations across
-product categories (Section 6).
+For their practical implementation, the descriptive evidence in Section
+4.1 highlights three concrete levers. First, while nearly two-thirds
+(62.9\%) of low-evaluation-capacity respondents value a certified score,
+score demand rises further (to 80.3\%) among more confident evaluators,
+suggesting that labels may engage informed buyers even more strongly
+than uninformed ones unless paired with low-friction presentation at
+point of sale; meanwhile, tight monetary thresholds and the 82.5\%
+demand for repair-cost estimates (alongside 54.9\% seeking estimated
+remaining lifespan; Item 20) indicate that pre-repair price and
+remaining-life transparency obligations (such as the European Repair
+Information Form) may matter at least as much as purchase-stage
+labeling. Second, strong consumer valuation of a one-year professional
+repair warranty (Item 24: mean 3.48/5; 51.9\% rating 4 or 5) directly
+supports Directive (EU) 2024/1799's twelve-month legal-guarantee
+extension upon repair, while near-universal agreement on viewable,
+user-replaceable battery health (Item 23: 89.3\%) aligns with EU
+ecodesign battery mandates. Third, the moderate preference for original
+spare parts (Item 21: mean 3.13/5; 38.8\% rating 4 or 5) cautions that
+a demand-side preference for OEM components may partially persist for
+independent repairers using aftermarket parts even after statutory
+parts-pairing bans eliminate technical foreclosure. As an exploratory
+industrial-organization and consumer-policy pilot, these patterns are
+hypotheses rather than established causal effects, testable through a
+dedicated discrete choice experiment and through the phased rollout of
+repair obligations across product categories (Section 6).
 
 \section{6. Limitations and Future
 Research}\label{limitations-and-future-research}
@@ -2044,11 +2205,16 @@ sensitivity slope and conflating protest zeros, genuine zeros, and small
 positive premiums with price priority. Fourth, Item 1 did not specify a
 product category or an operational definition of ``Highly Repairable,''
 and its payment card contains an unassigned €75--€100 gap plus an
-ambiguous top label (\emph{``fino a 100 euro o più (più del 25\%)''},
-where €100 is 20\% of €500), making parametric means sensitive to
-support coding (€36.13 under \texttt{rc75} vs.\ €42.66 under
-\texttt{gap100}; Turnbull lower bounds €24.64--€27.79; Tables 4, B2,
-and B2b). Fifth, the survey did not collect household income,
+internally contradictory top label (\emph{``fino a 100 euro o più (più
+del 25\%)''}, contradicting itself both verbally---``up to 100'' vs.\
+``or more''---and numerically, since €100 is 20\% rather than above 25\%
+of €500). Neither exhaustive partition literally captures every
+respondent's reading (e.g., a respondent with €85 WTP could have read
+``fino a 100'' and selected the top option, whereas \texttt{gap100}
+absorbs \((75,100]\) into ``up to €75''), making parametric means
+sensitive to both support coding and distributional tail shape
+(€36.13--€47.16 across partitions and four AFT families; Turnbull lower
+bounds €24.64--€27.79; Tables 4, B2, and B2b). Fifth, the survey did not collect household income,
 educational attainment, formal attention checks, or awareness and use of
 the EU June 2025 A-to-E smartphone/tablet repairability label. Sixth, a
 single self-administered instrument exposes estimates to common-method
@@ -2094,16 +2260,22 @@ ethics. Positioning it instead as an industrial-organization and
 consumer-policy problem, this study develops a two-period model of
 aftermarket optimization under credence conditions and pairs it with an
 exploratory empirical pilot on 206 Italian adults. Under baseline
-\texttt{rc75} coding, the single-index spike model yields a
+\texttt{rc75} coding, the single-index Weibull spike model yields a
 Jensen-corrected mean stated premium of €36.13 (95\% bootstrap CI:
 €31.38--€41.43) for a €500 device (€42.66, 95\% CI: €35.60--€51.25 under
-the exhaustive \texttt{gap100} partition; distribution-free Turnbull
-lower bounds €24.64--€27.79). Repairability importance and upfront price
-sensitivity are associated with premium choices (with price sensitivity
-corroborated in Item 2's ex-post repair threshold and unemployment
-controls despite Item 1's tautological €0 wording), while generic
-ecological agreement adds no independent explanatory power once
-durability and obsolescence beliefs enter. Eighty percent report repair
+the exhaustive \texttt{gap100} partition); across partitions and four
+positive-support AFT families, spike means span €36.13--€47.16 (with
+Log-logistic and Log-normal outperforming Weibull under \texttt{gap100}),
+alongside distribution-free Turnbull lower bounds of €24.64--€27.79.
+Repairability importance, age class, and technical skill are the three
+regressors whose 95\% spike euro AME intervals exclude zero; upfront
+price sensitivity is null on positive amounts once Item 1's tautological
+€0 wording is excluded (\(p = 0.427\)) and its spike euro AME interval
+crosses zero (though a liquidity channel is corroborated in Item 2's
+ex-post repair threshold and unemployment controls), while generic
+ecological agreement adds no independent explanatory power in Item 1
+once durability and obsolescence beliefs enter (yet turns marginally
+positive on Item 2's explicit repair-versus-replace decision). Eighty percent report repair
 quotes close to replacement cost as their primary barrier; the
 three-state DIY model finds technical skill associated with both
 attempting repair and success conditional on attempting (robust to
@@ -2466,16 +2638,16 @@ only if \(\Pi_{\neg E}^*(R)\) is attained. (In the costless special case
 \(K \equiv 0\), (NB) holds automatically whenever (E) holds and any
 profile in \(\mathcal{E}(R)\) is optimal.)
 
-The joint upper-bound corner \((\Omega_{\max},\zeta_{\max})\) is optimal
-if marginal discounted gross-rent gains
-\(\delta\pi\,\partial\Pi_{t=1}^{\text{gross}}/\partial\Omega\) and
-\(\delta\pi\,\partial\Pi_{t=1}^{\text{gross}}/\partial\zeta\) exceed
-\(c_\Omega'(\Omega)\) and \(c_\zeta'(\zeta)\) throughout their
-feasible ranges and no lower-cost profile in \(\mathcal{E}(R)\) achieves
-the same full-enclosure ceiling. If period-0 barrier costs are
-sufficiently high, the net objective instead has an interior optimum
-satisfying equality of marginal discounted rent gains and marginal
-barrier costs, or selects zero barriers.
+Because gross aftermarket rents are flat across \(\mathcal{E}(R)\),
+under strictly increasing barrier costs (\(c_\Omega', c_\zeta' > 0\))
+the joint upper-bound corner \((\Omega_{\max},\zeta_{\max})\) is
+selected only in the boundary case where condition (E) holds with
+equality so that \(\mathcal{E}(R) = \{(\Omega_{\max},\zeta_{\max})\}\)
+(and (NB) holds), or in the costless special case
+\(c_\Omega' = c_\zeta' = 0\). Outside \(\mathcal{E}(R)\), if period-0
+barrier costs are sufficiently high, the net objective instead has an
+interior optimum satisfying equality of marginal discounted rent gains
+and marginal barrier costs, or selects zero barriers.
 
 \emph{Step 3 (repair-extraction vs.~replacement-push under full
 enclosure).} Given Steps 1 and 2, under (E), (NB), and repair-margin
@@ -2502,8 +2674,10 @@ zero-barrier corner \((0,0)\) or an interior pair equating
 \(\delta\pi\,\partial\Pi_{t=1}^{\text{gross}}/\partial\Omega = c_\Omega'(\Omega)\)
 and
 \(\delta\pi\,\partial\Pi_{t=1}^{\text{gross}}/\partial\zeta = c_\zeta'(\zeta)\)).
-At any non-enclosing profile, \(\hat{k}(\bar{P}_R) < k_{\max}\) and the
-OEM compares the maximum official-repair profit over
+At any non-enclosing profile, \(\hat{k}(\bar{P}_R) < k_{\max}\); setting
+the break-even official-repair price floor
+\(\underline{P}_R \equiv c_{\text{rep}}(0)\), the OEM compares the
+maximum official-repair profit over
 \(P_R \in [\underline{P}_R, \bar{P}_R]\) discretely against the constant
 replacement-push profit
 \(\Pi_{t=1}^{\text{push}}(R,\Omega,\zeta) = \rho(P_{\text{new}} - c_{\text{mfg}})F(\hat{k}(\bar{P}_R))\).
@@ -2539,7 +2713,8 @@ high-skill DIY tail.
 design)}\label{a.2-proof-of-proposition-2-pooling-on-sealed-design}
 
 \emph{Regularity conditions.} Assume \(c_q(R)\) is continuous and
-nonnegative on \([0,1]\), with \(c_q(0) = 0\), and that
+\emph{strictly increasing} on \([0,1]\) (so \(c_q(R) > c_q(0) = 0\) for
+all \(R > 0\)), and that
 \(R \mapsto \mathbb{E}_k[C_k^{\text{social}}(R,k)]\) is continuous and
 bounded. No strict-concavity or negative right-derivative condition is
 assumed: these would be unsupported for the minimum-cost map, and the
@@ -2547,28 +2722,40 @@ right derivative at \(R = 0\) can be zero if DIY is infeasible on a
 positive neighborhood.
 
 \emph{(i) Equilibrium.} At \(t = 0\) the OEM chooses \(R\) to maximize
-\(\Pi_0(R) = P_0(\theta R + (1-\theta)E[R]) - c_q(R) + \tilde{\Pi}_{AF}^*(R)\),
+\(\Pi_0(R) = P_0(\theta R + (1-\theta)E[R]) - c_{\text{mfg}} - c_q(R) + \tilde{\Pi}_{AF}^*(R)\),
 where \(P_0(\cdot)\) is the uniform demand price as a function of
-\emph{perceived} repairability and
+\emph{perceived} repairability under the reduced-form linear signaling
+specification \(\tilde{R} = \theta R + (1-\theta)E[R]\),
+\(c_{\text{mfg}} \geq 0\) is baseline manufacturing cost independent of
+\(R\), and
 \(\tilde{\Pi}_{AF}^*(R) = \sup_{(\Omega,\zeta)} [\delta\pi\,\Pi_{t=1}^{\text{gross}}(R,\Omega,\zeta) - K(\Omega,\zeta)]\).
 Under \(\theta = 0\), perceived repairability equals \(E[R]\), a market
 aggregate invariant to the individual firm's choice, so
-\(\partial P_0/\partial R = 0\). Moreover, \(\tilde{\Pi}_{AF}^*(R)\) is
-non-increasing in \(R\): higher modularity strictly lowers
-\(C_{\text{DIY}}(R,\Omega,\zeta,k)\) by (2), which weakly lowers
-\(\hat{k}(P_R)\) for every \(P_R \leq \bar{P}_R\) and weakly lowers
-\(\hat{k}(\bar{P}_R)\) in the replacement-push regime; hence
-\(\Pi_{t=1}^{\text{gross}}(R,\Omega,\zeta)\) is non-increasing in \(R\)
-for every \((\Omega,\zeta)\), and taking the supremum over
+\(P_0(\tilde{R}) = P_0(E[R])\) is constant in \(R\). Moreover,
+\(\tilde{\Pi}_{AF}^*(R)\) is non-increasing in \(R\): higher modularity
+strictly lowers \(C_{\text{DIY}}(R,\Omega,\zeta,k)\) by (2), which
+weakly lowers \(\hat{k}(P_R)\) for every \(P_R \leq \bar{P}_R\) and
+weakly lowers \(\hat{k}(\bar{P}_R)\) in the replacement-push regime;
+hence \(\Pi_{t=1}^{\text{gross}}(R,\Omega,\zeta)\) is non-increasing in
+\(R\) for every \((\Omega,\zeta)\), and taking the supremum over
 \((\Omega,\zeta)\) preserves monotonicity
-(\(\partial\tilde{\Pi}_{AF}^*(R)/\partial R \leq 0\)). Therefore
-\(d\Pi_0/dR|_{\theta=0} \leq -c_q'(R) < 0\) for every \(R > 0\), so
-\(\Pi_0\) is strictly decreasing and its unique maximizer on \([0,1]\)
-is the corner \(R^* = 0\). Consistency requires \(E[R] = R^* = 0\),
-which is satisfied; the pooling equilibrium is therefore a
-rational-expectations equilibrium.
+(\(\tilde{\Pi}_{AF}^*(R) \leq \tilde{\Pi}_{AF}^*(0)\) for all
+\(R > 0\)). By pure monotonicity---without requiring differentiability
+of \(\tilde{\Pi}_{AF}^*(R)\)---every \(R > 0\) yields
+\[
+\Pi_0(R) - \Pi_0(0)
+= -\left[c_q(R) - c_q(0)\right]
++ \left[\tilde{\Pi}_{AF}^*(R) - \tilde{\Pi}_{AF}^*(0)\right] < 0,
+\]
+because \(c_q(R) > c_q(0)\) and
+\(\tilde{\Pi}_{AF}^*(R) \leq \tilde{\Pi}_{AF}^*(0)\). Hence the unique
+maximizer on \([0,1]\) is the corner \(R^* = 0\). Consistency requires
+\(E[R] = R^* = 0\), which is satisfied; the pooling equilibrium is
+therefore a rational-expectations equilibrium.
 
-\emph{(ii) Planner.} By the maintained assumptions, \(W(R)\) in
+\emph{(ii) Planner.} Under the unconstrained real-resource benchmark
+\(\lambda_0 = 1\) (so period-0 price transfers \(P_0\) cancel
+identically between consumers and producer), \(W(R)\) in
 (5\ensuremath{\prime})---evaluated at socially optimal official-repair
 effort \(e^{\text{opt}} \in \arg\min_{e\in[0,1]}[c_{\text{rep}}(e)+\mu(e)]\),
 zero barrier cost \(K(0,0) = 0\), and incremental environmental
@@ -2581,8 +2768,12 @@ satisfies \(R^{\text{opt}} > 0\). If \(c_q(R)\) rises steeply before DIY
 becomes viable at a threshold \(\bar{R} > 0\), the planner can remain at
 \(R^{\text{opt}} = 0\).
 
-\emph{(iii) Deadweight loss.} Realized equilibrium welfare is
-\(W^{\text{eq}} = \mathbb{E}_k[v(1+\delta) - \delta\pi\,C_k^{\text{eq}}(k)] - c_q(0) - K(\Omega^*,\zeta^*)\).
+\emph{(iii) Deadweight loss.} Under the unconstrained benchmark
+\(\lambda_0 = 1\), realized equilibrium welfare is
+\(W^{\text{eq}} = \mathbb{E}_k[v(1+\delta) - \delta\pi\,C_k^{\text{eq}}(k)] - c_{\text{mfg}} - c_q(0) - K(\Omega^*,\zeta^*)\).
+(When \(\lambda_0 > 1\), summing consumer utility \(-\lambda_0 P_0\) and
+producer revenue \(+P_0\) leaves an additional liquidity-distortion
+transfer wedge \((1-\lambda_0)P_0(R) < 0\) that depends on \(R\).)
 Because \(C_k^{\text{social}}(0,k)\) minimizes true social resource cost
 across modes using \(e^{\text{opt}}\) and \(D_{\text{env}}\) whereas the
 equilibrium chooses \(e^* = 0\) and ignores \(D_{\text{env}}\), we have
@@ -2606,27 +2797,48 @@ restoration cost \(P_{\text{new}} + S\) in both the repair-extraction
 corner (\(P_R^* + \mu(0) = P_{\text{new}} + S\)) and the
 replacement-push regime, independent of \(R\). Thus \(P_0'(R) = 0\)
 even at \(\theta = 1\), and observability alone cannot induce
-\(R^* > 0\). Now consider a non-enclosed aftermarket in which
-\(P_0'(R) > 0\). For fixed market belief \(E[R]\), the OEM's
-first-order condition for an interior design \(R \in (0,1)\) is
+\(R^* > 0\). Now consider a non-enclosed aftermarket under the
+maintained condition \(P_0'(R) > 0\) (requiring that open-market
+competition or equilibrium pricing lowers the marginal buyer's expected
+period-1 repair cost, \(dP_R^{\text{open}}(R)/dR < 0\); under monopoly
+with an extensive DIY margin, this sign depends on the curvature of
+\(f(\hat{k})\) and is not automatic). Because \(\tilde{\Pi}_{AF}^*(R)\)
+is a supremum over \((\Omega,\zeta)\) of a maximum over two pricing
+regimes, it may exhibit kinks and need not be concave; local \(C^1\)
+smoothness of \(\tilde{\Pi}_{AF}^*\) at an interior equilibrium
+\(R^*(\theta) \in (0,1)\) is therefore a maintained local assumption
+rather than an implication of the primitives. For fixed market belief
+\(E[R]\), the OEM's first-order condition for an interior design
+\(R \in (0,1)\) is
 \[
 \theta P_0'\!\left(\theta R + (1-\theta)E[R]\right)
-- c_q'(R) + \frac{\partial\tilde{\Pi}_{AF}^*(R)}{\partial R} = 0.
+- c_q'(R) + \frac{\partial\tilde{\Pi}_{AF}^*(R)}{\partial R} = 0,
+\]
+with individual second-order condition at fixed \(E[R]\):
+\[
+\left.\frac{\partial^2 \Pi_0}{\partial R^2}\right|_{E[R]\text{ fixed}}
+= \theta^2 P_0''(R^*) - c_q''(R^*)
++ \frac{\partial^2\tilde{\Pi}_{AF}^*(R^*)}{\partial R^2} < 0.
 \]
 Imposing the rational-expectations fixed point \(E[R] = R^*(\theta)\)
-sets \(\theta R^* + (1-\theta)E[R] = R^*\) (eliminating the
-off-equilibrium term \(\theta P_0''(R^*)(R^* - E[R]) = 0\)) and yields
-the equilibrium condition
+sets \(\theta R^* + (1-\theta)E[R] = R^*\) and yields the equilibrium
+condition
 \[
 H(R^*,\theta) \equiv \theta P_0'(R^*) - c_q'(R^*)
 + \frac{\partial\tilde{\Pi}_{AF}^*(R^*)}{\partial R} = 0.
 \]
-An interior equilibrium \(R^*(\theta) > 0\) exists whenever the
-marginal signaling premium \(\theta P_0'(R)\) exceeds the sum of
-marginal modularity cost and marginal aftermarket-rent erosion. Assuming
-\(H\) is continuously differentiable near \((R^*(\theta),\theta)\) and
-satisfies the local stability/second-order condition
-\(\partial H/\partial R^* < 0\), the Implicit Function Theorem gives
+Differentiating \(H\) along the rational-expectations locus
+\(E[R] = R^*\) yields the distinct equilibrium regularity/stability
+condition
+\[
+\frac{\partial H}{\partial R^*}
+= \theta P_0''(R^*) - c_q''(R^*)
++ \frac{\partial^2\tilde{\Pi}_{AF}^*(R^*)}{\partial R^2} < 0,
+\]
+which differs from the firm's individual second-order condition by the
+factor \(\theta\) versus \(\theta^2\) on \(P_0''(R^*)\). Maintaining
+both local conditions alongside local \(C^1\) smoothness of \(H\) near
+\((R^*(\theta),\theta)\), the Implicit Function Theorem gives
 \[
 \frac{dR^*}{d\theta}
 = -\frac{\partial H/\partial\theta}{\partial H/\partial R^*}
@@ -2655,9 +2867,17 @@ minimizing actions do not change,
 Whenever reform weakly reduces adjusted restoration cost
 (\(M_0 - M_1 \geq 0\)), the derivatives with respect to \(\delta\) and
 \(\pi\) are nonnegative and the derivative with respect to the period-0
-liquidity shadow price \(\lambda_0\) is nonpositive; the skill
-derivative is nonnegative when
-\(\partial M_1/\partial k_i \leq \partial M_0/\partial k_i\). For either
+liquidity shadow price \(\lambda_0\) is nonpositive. Moreover, in the
+sealed state \(R = 0\), \(c(0,k_i) = \infty\) makes DIY infeasible for
+every \(k_i\), so \(M_0\) does not depend on \(k_i\) and
+\(\partial M_0/\partial k_i \equiv 0\) identically. Consequently,
+\[
+\frac{\partial WTP_i}{\partial k_i}
+= -\frac{\delta\pi}{\lambda_0}\frac{\partial M_1}{\partial k_i} \geq 0,
+\]
+with strict inequality whenever DIY is the binding lower-cost option in
+the repairable state (\(\partial M_1/\partial k_i = \partial c(1,k_i)/\partial k_i < 0\))
+and zero otherwise. For either
 regime \(j\), \(\partial M_j/\partial\alpha_i = -1\) if repair minimizes
 adjusted cost, and zero if replacement does. Therefore
 \[
@@ -2676,13 +2896,9 @@ repair-contingent one, not an unconditional unit-slope premium.
 
 When \(\alpha_i = 0\), the sealed regime chooses replacement, and the
 repairable regime weakly lowers restoration cost,
-\(0 \leq WTP_i \leq (\delta\pi/\lambda_0)(P_{\text{new}} + S)\). When
-repair is the binding DIY option,
-\(\partial M_j/\partial k_i = \partial c(R,k_i)/\partial k_i < 0\); the
-skill effect is nonnegative when the repairable-regime cost falls at
-least as much with skill as the sealed-regime cost:
-\(\partial M_1/\partial k_i \leq \partial M_0/\partial k_i\).
+\(0 \leq WTP_i \leq (\delta\pi/\lambda_0)(P_{\text{new}} + S)\).
 
+\clearpage
 \section{Appendix B. Supplementary Robustness
 Tables}\label{appendix-b.-supplementary-robustness-tables}
 
@@ -2698,7 +2914,6 @@ interaction and binary-gender sensitivity, age and Likert linearity
 tests, Firth participation estimates, Spike euro AMEs, and the Item 2
 ex-post repair WTP cross-check.
 
-\clearpage
 \textbf{Table B1.} \emph{Binary logits for alternative dichotomizations of the stated premium (N = 206; coefficient, p-value)}
 
 {\def\LTcaptype{none} % do not increment counter
@@ -2734,17 +2949,18 @@ Female (vs. male/other) & 0.204 (0.580) & 0.277 (0.512) & 0.584 (0.316) \\
 \end{longtable}
 }
 
-Note. Each column is a binary logit with the same regressors as Table 3;
+{\footnotesize\emph{Note.} Each column is a binary logit with the same regressors as Table 3;
 the column header reports the dichotomization and the share coded 1.
 Repairability importance is positive at every threshold and significant
 at the two upper ones; age is negative throughout, and price sensitivity
 is negative at the two lower thresholds and null in the sparse top
-class.
+class.\par}
 
+\clearpage
 \textbf{Table B2.} \emph{Payment-card coding sensitivity and likelihood support}
 
 {\def\LTcaptype{none} % do not increment counter
-\scriptsize\renewcommand{\arraystretch}{0.86}\setlength{\tabcolsep}{3pt}\setlength{\LTpre}{4pt}\setlength{\LTpost}{4pt}
+\scriptsize\renewcommand{\arraystretch}{0.88}\setlength{\tabcolsep}{3pt}\setlength{\LTpre}{4pt}\setlength{\LTpost}{4pt}
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.25}}
   >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.18}}
@@ -2783,7 +2999,7 @@ Proper gap-merged partition & 0.278 (0.088) & $-0.105$ (0.074) & $-0.155$ (0.047
 \end{longtable}
 }
 
-Note. All specifications share the full Table 4 covariate set (N = 206)
+{\footnotesize\emph{Note.} All specifications share the full Table 4 covariate set (N = 206)
 and combine €0 and amounts at most €25 in \((0,25]\). The baseline at €75 is
 exhaustive only after recoding the top label as beginning at €75, contrary to
 its literal €100 threshold. Censoring at €100 leaves the €75--€100 interval
@@ -2793,7 +3009,7 @@ gap and values above their upper bound unassigned. Only the final
 gap-merged partition assigns the whole positive half-line while
 preserving a €100-and-above top category; it merges the €75--€100 interval into
 the preceding class. Likelihoods across different support codings are
-not directly comparable.
+not directly comparable.\par}
 
 \clearpage
 \textbf{Table B2b.} \emph{Nonparametric Turnbull (1976) lower bounds and positive-support AFT distributional robustness (N = 206)}
@@ -3033,26 +3249,28 @@ Female & 1.384 \\
 decimals. The maximum VIF is 2.15.
 
 \clearpage
-\textbf{Table B7.} \emph{Nested ordinal-logit specifications for ecological belief (N = 206)}
+\textbf{Table B7.} \emph{Nested ordinal-logit specifications passing through Table 3 (N = 206)}
 
 \scriptsize
 \setlength{\tabcolsep}{3pt}
-\begin{longtable}{p{0.10\linewidth}p{0.34\linewidth}rrrr}
+\begin{longtable}{p{0.08\linewidth}p{0.40\linewidth}rrrr}
 \toprule
-Spec. & Added regressors & \(b_{\text{eco}}\) & SE & \(p_{\text{eco}}\) & Log-likelihood \\
+Spec. & Regressors included & \(b_{\text{eco}}\) & SE & \(p_{\text{eco}}\) & Log-likelihood \\
 \midrule
-1 & Socio-demographics and occupation & 0.234 & 0.129 & 0.069 & $-313.770$ \\
-2 & Spec. 1 + price sensitivity and skill & 0.233 & 0.131 & 0.076 & $-311.571$ \\
-3 & Spec. 2 + obsolescence and durability beliefs & 0.130 & 0.142 & 0.361 & $-299.884$ \\
-4 & Spec. 3 + repairability and score importance & 0.177 & 0.146 & 0.225 & $-289.198$ \\
+1 & Age class, female, ecological belief & 0.213 & 0.127 & 0.094 & $-315.292$ \\
+2 & Spec. 1 + price sensitivity and technical skill & 0.215 & 0.130 & 0.097 & $-312.590$ \\
+3 & Spec. 2 + obsolescence and durability beliefs & 0.098 & 0.140 & 0.484 & $-301.834$ \\
+4 & Spec. 3 + repairability and score imp.\ (= Table 3) & 0.122 & 0.143 & 0.392 & $-292.567$ \\
+5 & Spec. 4 + occupational-status dummies (= Table B5) & 0.177 & 0.146 & 0.225 & $-289.198$ \\
 \bottomrule
 \end{longtable}
 \normalsize
-\emph{Nested LR tests.} Spec. 2 vs. 1: \(\chi^2(2)=4.399\), p = 0.111;
-Spec. 3 vs. 2: \(\chi^2(2)=23.374\), p \textless{} 0.001; Spec. 4 vs.
-3: \(\chi^2(2)=21.372\), p \textless{} 0.001. Spec. 1 includes age,
-female, ecological belief, and occupational indicators; employed is the
-occupation reference.
+\emph{Nested LR tests.} Spec. 2 vs. 1: \(\chi^2(2)=5.404\), p = 0.067;
+Spec. 3 vs. 2: \(\chi^2(2)=21.511\), p \textless{} 0.001; Spec. 4 vs.
+3: \(\chi^2(2)=18.534\), p \textless{} 0.001; Spec. 5 vs. 4:
+\(\chi^2(4)=6.738\), p = 0.150. Spec. 4 reproduces the Table 3 baseline
+exactly; Spec. 5 adds four occupational-status dummies (employed as
+reference) and reproduces Table B5.
 
 \textbf{Table B8.} \emph{Three-state DIY entry, conditional success (MLE and Firth), and multinomial-logit estimates}
 
@@ -3081,7 +3299,8 @@ attempting DIY. Multinomial-logit reference category: never attempted.
 \clearpage
 \textbf{Table B9.} \emph{Full descriptive statistics for regression variables and related outcomes (N = 206)}
 
-\scriptsize
+{\def\LTcaptype{none}
+\scriptsize\renewcommand{\arraystretch}{0.76}\setlength{\LTpre}{2pt}\setlength{\LTpost}{2pt}
 \begin{longtable}{lrrrrrr}
 \toprule
 Variable & \(N\) & Mean & SD & Median & Min & Max \\
@@ -3125,17 +3344,32 @@ DIY never attempted & 206 & 0.597 & 0.492 & 1 & 0 & 1 \\
 DIY unsuccessful & 206 & 0.097 & 0.297 & 0 & 0 & 1 \\
 DIY successful & 206 & 0.306 & 0.462 & 0 & 0 & 1 \\
 Non-binary/undisclosed gender & 206 & 0.015 & 0.120 & 0 & 0 & 1 \\
+Performance importance (Item 19) & 206 & 3.908 & 1.094 & 4 & 1 & 5 \\
+Original spare-parts importance (Item 21) & 206 & 3.131 & 1.256 & 3 & 1 & 5 \\
+Parts-access barrier belief (Item 22) & 206 & 3.796 & 1.001 & 4 & 1 & 5 \\
+Battery-health replaceability belief (Item 23) & 206 & 4.398 & 0.920 & 5 & 1 & 5 \\
+1-year repair warranty value (Item 24) & 206 & 3.476 & 1.167 & 4 & 1 & 5 \\
+Info sought: estimated repair cost (Item 20) & 206 & 0.825 & 0.381 & 1 & 0 & 1 \\
+Info sought: original parts avail.\ (Item 20) & 206 & 0.209 & 0.407 & 0 & 0 & 1 \\
+Info sought: repair turnaround time (Item 20) & 206 & 0.277 & 0.448 & 0 & 0 & 1 \\
+Info sought: remaining lifespan (Item 20) & 206 & 0.549 & 0.499 & 1 & 0 & 1 \\
+Info sought: new-device options (Item 20) & 206 & 0.374 & 0.485 & 0 & 0 & 1 \\
 \bottomrule
 \end{longtable}
-\normalsize
-\emph{Note.} Binary-variable means equal proportions; occupation reference
+}
+{\footnotesize\emph{Note.} Binary-variable means equal proportions; occupation reference
 category is employed, age-band reference is 18--34, and the omitted
 age cohort is 18--24; age-cohort indicators are labeled by their
-corresponding bands. All descriptive statistics are computed on the adult
-analytic sample.
+corresponding bands. The final ten rows summarize the remaining
+substantive survey items (Items 19--24, Appendix C; Item 20 is
+multi-select). All descriptive statistics are computed on the adult
+analytic sample.\par}
 
+\vspace{4pt}
 \textbf{Table B10.} \emph{Female-by-repairability-importance interaction in Model 1}
 
+{\def\LTcaptype{none}
+\scriptsize\renewcommand{\arraystretch}{0.88}\setlength{\LTpre}{2pt}\setlength{\LTpost}{2pt}
 \begin{longtable}{lrrr}
 \toprule
 Test & Statistic & df & \(p\) \\
@@ -3144,6 +3378,7 @@ Wald & 0.220 & 1 & 0.639 \\
 Likelihood ratio & 0.220 & 1 & 0.639 \\
 \bottomrule
 \end{longtable}
+}
 
 \clearpage
 \textbf{Table B11.} \emph{Linearity tests for age and all six 5-point Likert covariates in Model 1 (N = 206)}
@@ -3304,7 +3539,10 @@ willingness-to-pay question (Item 2: ``Non riparerei'' = 0, ``Fino a
 più'' = 4; \texttt{tableB15\_expost\_repair\_wtp.csv}). Unlike Item 1,
 Item 2's zero option contains no purchase-price-priority phrasing, yet
 price sensitivity remains significantly negative (\(b = -0.351\),
-\(p = 0.019\)). *** p \textless{} 0.01; ** p \textless{} 0.05; * p
+\(p = 0.019\)), while ecological belief turns marginally positive
+(\(b = 0.277\), \(p = 0.061\)), repairability importance attenuates
+(\(b = 0.269\), \(p = 0.120\)), and repair-score importance vanishes
+(\(b = -0.020\), \(p = 0.886\)). *** p \textless{} 0.01; ** p \textless{} 0.05; * p
 \textless{} 0.10.
 
 \section{Appendix C. Complete Survey Instrument}
